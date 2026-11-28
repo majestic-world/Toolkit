@@ -950,11 +950,38 @@
   </data>
 
   <!-- ═══ PawnData ═══ -->
+  <data name="PawnData.AddButton" xml:space="preserve">
+    <value>Adicionar</value>
+  </data>
+  <data name="PawnData.ChooseButton" xml:space="preserve">
+    <value>Adicionar animações…</value>
+  </data>
+  <data name="PawnData.EditHint" xml:space="preserve">
+    <value>Use uma linha por variante: número=sequência.</value>
+  </data>
   <data name="PawnData.EntriesTitle" xml:space="preserve">
     <value>ENTRADAS DE ANIMAÇÃO</value>
   </data>
   <data name="PawnData.GenerateButton" xml:space="preserve">
     <value>Gerar PawnAnimData</value>
+  </data>
+  <data name="PawnData.ImportActionButton" xml:space="preserve">
+    <value>Importar</value>
+  </data>
+  <data name="PawnData.ImportButton" xml:space="preserve">
+    <value>Importar linha…</value>
+  </data>
+  <data name="PawnData.ImportError" xml:space="preserve">
+    <value>Cole um único registro PawnAnimData completo, com IDs e variantes válidos.</value>
+  </data>
+  <data name="PawnData.ImportWatermark" xml:space="preserve">
+    <value>Cole a linha de pawnanim_data_begin até pawnanim_data_end</value>
+  </data>
+  <data name="PawnData.MissingError" xml:space="preserve">
+    <value>Preencha pelo menos uma sequência em: {members}.</value>
+  </data>
+  <data name="PawnData.NameError" xml:space="preserve">
+    <value>Informe um nome de pawn válido, sem colchetes.</value>
   </data>
   <data name="PawnData.OutputTitle" xml:space="preserve">
     <value>SAÍDA GERADA</value>
@@ -968,11 +995,20 @@
   <data name="PawnData.PawnNameWatermark" xml:space="preserve">
     <value>ex: mon_Goblin_m00</value>
   </data>
+  <data name="PawnData.RemoveButton" xml:space="preserve">
+    <value>Remover</value>
+  </data>
+  <data name="PawnData.SearchWatermark" xml:space="preserve">
+    <value>Buscar por nome ou ID</value>
+  </data>
   <data name="PawnData.SubtitleLabel" xml:space="preserve">
     <value>Gerador de PawnAnimData.dat para Lineage II</value>
   </data>
   <data name="PawnData.Title" xml:space="preserve">
     <value>Animações de NPC</value>
+  </data>
+  <data name="PawnData.VariantError" xml:space="preserve">
+    <value>Revise {member}: use número=sequência, sem repetir variantes.</value>
   </data>
 
   <!-- ═══ PrimeShop ═══ -->

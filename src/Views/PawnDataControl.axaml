@@ -154,126 +154,36 @@
 
                         <Border Height="1" Background="{DynamicResource ThemeBorder}"/>
 
-                        <!-- Animation fields grid -->
-                        <Grid Margin="20,16,20,20"
-                              ColumnDefinitions="*,16,*"
-                              RowDefinitions="Auto,8,Auto,8,Auto,8,Auto,8,Auto,8,Auto,8,Auto,8,Auto,8,Auto,8,Auto,8,Auto">
-
-                            <!-- Row 0 -->
-                            <StackPanel Grid.Column="0" Grid.Row="0" Spacing="4">
-                                <TextBlock Text="1 — Walk" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_1" Classes="FormField"/>
+                        <StackPanel Margin="20,16" Spacing="10">
+                            <WrapPanel>
+                                <Button Content="{DynamicResource PawnData.ChooseButton}" Width="NaN" Padding="16,0" Click="OpenPicker" Margin="0,0,8,0"/>
+                                <Button Content="{DynamicResource PawnData.ImportButton}" Width="NaN" Padding="16,0" Click="OpenImport"/>
+                            </WrapPanel>
+                            <StackPanel x:Name="Picker" IsVisible="False" Spacing="6">
+                                <TextBox x:Name="Search" Classes="FormField" Watermark="{DynamicResource PawnData.SearchWatermark}"/>
+                                <ListBox x:Name="Choices" Height="180"/>
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button Content="{DynamicResource PawnData.AddButton}" Click="ApplyChoices"/>
+                                    <Button Content="{DynamicResource Common.Cancel}" Click="ClosePanels"/>
+                                </StackPanel>
                             </StackPanel>
-                            <StackPanel Grid.Column="2" Grid.Row="0" Spacing="4">
-                                <TextBlock Text="2 — Run" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_2" Classes="FormField"/>
+                            <StackPanel x:Name="ImportPanel" IsVisible="False" Spacing="6">
+                                <TextBox x:Name="SourceLine" Classes="FormField" AcceptsReturn="True" Height="72"
+                                         Watermark="{DynamicResource PawnData.ImportWatermark}"/>
+                                <TextBlock x:Name="ImportError" IsVisible="False" TextWrapping="Wrap" Foreground="{DynamicResource ThemeStatusError}"
+                                           Text="{DynamicResource PawnData.ImportError}"/>
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button Content="{DynamicResource PawnData.ImportActionButton}" Click="ApplyImport"/>
+                                    <Button Content="{DynamicResource Common.Cancel}" Click="ClosePanels"/>
+                                </StackPanel>
                             </StackPanel>
-
-                            <!-- Row 2 -->
-                            <StackPanel Grid.Column="0" Grid.Row="2" Spacing="4">
-                                <TextBlock Text="8 — AtkWait" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_8" Classes="FormField"/>
-                            </StackPanel>
-                            <StackPanel Grid.Column="2" Grid.Row="2" Spacing="4">
-                                <TextBlock Text="9 — AtkWait" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_9" Classes="FormField"/>
-                            </StackPanel>
-
-                            <!-- Subtle group separator -->
-                            <Border Grid.Column="0" Grid.Row="4" Grid.ColumnSpan="3"
-                                    Height="1" Background="{DynamicResource ThemeBorder}" Margin="0,4"/>
-
-                            <!-- Row 4 -->
-                            <StackPanel Grid.Column="0" Grid.Row="4" Spacing="4">
-                                <TextBlock Text="20 — Attack 01" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_20" Classes="FormField"/>
-                            </StackPanel>
-                            <StackPanel Grid.Column="2" Grid.Row="4" Spacing="4">
-                                <TextBlock Text="21 — Attack 02" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_21" Classes="FormField"/>
-                            </StackPanel>
-
-                            <!-- Row 6 -->
-                            <StackPanel Grid.Column="0" Grid.Row="6" Spacing="4">
-                                <TextBlock Text="22 — Attack 03" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_22" Classes="FormField"/>
-                            </StackPanel>
-
-                            <!-- Subtle group separator -->
-                            <Border Grid.Column="0" Grid.Row="8" Grid.ColumnSpan="3"
-                                    Height="1" Background="{DynamicResource ThemeBorder}" Margin="0,4"/>
-
-                            <!-- Row 8 -->
-                            <StackPanel Grid.Column="0" Grid.Row="8" Spacing="4">
-                                <TextBlock Text="28 — Special Attack 01" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_28" Classes="FormField"/>
-                            </StackPanel>
-                            <StackPanel Grid.Column="2" Grid.Row="8" Spacing="4">
-                                <TextBlock Text="29 — Special Attack 02" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_29" Classes="FormField"/>
-                            </StackPanel>
-
-                            <!-- Row 10 -->
-                            <StackPanel Grid.Column="0" Grid.Row="10" Spacing="4">
-                                <TextBlock Text="30 — Special Attack 03" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_30" Classes="FormField"/>
-                            </StackPanel>
-                            <StackPanel Grid.Column="2" Grid.Row="10" Spacing="4">
-                                <TextBlock Text="31 — Special Attack 04" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_31" Classes="FormField"/>
-                            </StackPanel>
-
-                            <!-- Row 12 -->
-                            <StackPanel Grid.Column="0" Grid.Row="12" Spacing="4">
-                                <TextBlock Text="32 — Special Attack 05" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_32" Classes="FormField"/>
-                            </StackPanel>
-                            <StackPanel Grid.Column="2" Grid.Row="12" Spacing="4">
-                                <TextBlock Text="33 — Special Attack 06" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_33" Classes="FormField"/>
-                            </StackPanel>
-
-                            <!-- Row 14 -->
-                            <StackPanel Grid.Column="0" Grid.Row="14" Spacing="4">
-                                <TextBlock Text="34 — Special Attack 07" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_34" Classes="FormField"/>
-                            </StackPanel>
-                            <StackPanel Grid.Column="2" Grid.Row="14" Spacing="4">
-                                <TextBlock Text="35 — Special Attack 08" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_35" Classes="FormField"/>
-                            </StackPanel>
-
-                            <!-- Row 16 -->
-                            <StackPanel Grid.Column="0" Grid.Row="16" Spacing="4">
-                                <TextBlock Text="36 — Special Attack 09" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_36" Classes="FormField"/>
-                            </StackPanel>
-                            <StackPanel Grid.Column="2" Grid.Row="16" Spacing="4">
-                                <TextBlock Text="37 — Special Attack 10" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_37" Classes="FormField"/>
-                            </StackPanel>
-
-                            <!-- Subtle group separator -->
-                            <Border Grid.Column="0" Grid.Row="18" Grid.ColumnSpan="3"
-                                    Height="1" Background="{DynamicResource ThemeBorder}" Margin="0,4"/>
-
-                            <!-- Row 18 -->
-                            <StackPanel Grid.Column="0" Grid.Row="18" Spacing="4">
-                                <TextBlock Text="60 — Death / Exit" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_60" Classes="FormField"/>
-                            </StackPanel>
-                            <StackPanel Grid.Column="2" Grid.Row="18" Spacing="4">
-                                <TextBlock Text="62 — DeathWait" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_62" Classes="FormField"/>
-                            </StackPanel>
-
-                            <!-- Row 20 -->
-                            <StackPanel Grid.Column="0" Grid.Row="20" Spacing="4">
-                                <TextBlock Text="92 — Social Actions" FontSize="12" Foreground="{DynamicResource ThemeTextLabel}" FontWeight="Medium"/>
-                                <TextBox x:Name="Entry_92" Classes="FormField"/>
-                            </StackPanel>
-
-                        </Grid>
+                            <TextBlock x:Name="EditHint" IsVisible="False" TextWrapping="Wrap"
+                                       Text="{DynamicResource PawnData.EditHint}"/>
+                            <ScrollViewer MaxHeight="350" VerticalScrollBarVisibility="Auto">
+                                <StackPanel x:Name="Fields" Spacing="12"/>
+                            </ScrollViewer>
+                            <TextBlock x:Name="ErrorText" TextWrapping="Wrap" Foreground="{DynamicResource ThemeStatusError}"/>
+                        </StackPanel>
 
                     </StackPanel>
                 </Grid>
