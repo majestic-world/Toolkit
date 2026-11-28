@@ -84,6 +84,7 @@
       <SolidColorBrush x:Key="ThemeStatusErrorBg" Color="#2A1818"/>
       <SolidColorBrush x:Key="ThemeButtonPrimary" Color="#1F7AA8"/>
       <SolidColorBrush x:Key="ThemeButtonPrimaryHover" Color="#19648C"/>
+      <SolidColorBrush x:Key="ThemeOnAccent" Color="#FFFFFF"/>
       <!-- Sidebar: dark surface in both themes. -->
       <SolidColorBrush x:Key="ThemeSidebarBackground" Color="#2A2A2A"/>
       <SolidColorBrush x:Key="ThemeSidebarBorder" Color="#222222"/>
@@ -178,6 +179,7 @@
       <SolidColorBrush x:Key="ThemeStatusErrorBg" Color="#FDECEC"/>
       <SolidColorBrush x:Key="ThemeButtonPrimary" Color="#3D3D3D"/>
       <SolidColorBrush x:Key="ThemeButtonPrimaryHover" Color="#2A2A2A"/>
+      <SolidColorBrush x:Key="ThemeOnAccent" Color="#FFFFFF"/>
       <!-- Sidebar: dark surface in both themes; in Light, neutral light text and icons with stronger state steps. -->
       <SolidColorBrush x:Key="ThemeSidebarBackground" Color="#2A2A2A"/>
       <SolidColorBrush x:Key="ThemeSidebarBorder" Color="#1E1E1E"/>

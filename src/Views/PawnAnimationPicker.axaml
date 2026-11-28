@@ -1,13 +1,224 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="L2Toolkit.Views.PawnAnimationPicker" Title="{DynamicResource PawnData.ChooseButton}"
-        Width="480" Height="510" MinWidth="320" MinHeight="280" WindowStartupLocation="CenterOwner"
+        xmlns:local="using:L2Toolkit.Views"
+        x:Class="L2Toolkit.Views.PawnAnimationPicker" x:CompileBindings="True"
+        Title="{DynamicResource PawnData.ChooseButton}"
+        Width="500" Height="600" MinWidth="360" MinHeight="360" WindowStartupLocation="CenterOwner"
         ShowInTaskbar="False" Background="{DynamicResource ThemeSurfacePage}">
-    <Grid Margin="20" RowDefinitions="Auto,*,Auto">
-        <TextBox x:Name="Search" Watermark="{DynamicResource PawnData.SearchWatermark}"/>
-        <ListBox x:Name="Choices" Grid.Row="1" Margin="0,12"/>
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-            <Button Content="{DynamicResource Common.Cancel}" Click="Cancel"/>
-            <Button Content="{DynamicResource PawnData.AddButton}" Click="Apply" Theme="{StaticResource PrimaryButton}"/>
+
+    <Window.Resources>
+        <!-- Selectable row: the whole row highlights in the accent and shows a filled check when selected. -->
+        <ControlTheme x:Key="ChoiceItem" TargetType="ListBoxItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextBody}"/>
+            <Setter Property="Padding" Value="10,0,12,0"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Margin" Value="0,0,0,2"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border x:Name="PART_Border" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="6"
+                            Padding="{TemplateBinding Padding}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <ContentPresenter Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              Foreground="{TemplateBinding Foreground}"
+                                              VerticalAlignment="Center"/>
+                            <Border x:Name="PART_Check" Grid.Column="1" Width="20" Height="20" CornerRadius="10"
+                                    BorderThickness="1.5" BorderBrush="{DynamicResource ThemeBorderStrong}"
+                                    Background="Transparent" VerticalAlignment="Center">
+                                <Path x:Name="PART_Mark" Data="M 0,4 L 3.5,7.5 L 10,0.5" Stroke="{DynamicResource ThemeOnAccent}"
+                                      StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="False"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#PART_Border">
+                <Setter Property="Background" Value="{DynamicResource ThemeSurfaceHover}"/>
+            </Style>
+            <Style Selector="^:pointerover /template/ Border#PART_Check">
+                <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderHoverStrong}"/>
+            </Style>
+            <Style Selector="^:selected /template/ Border#PART_Border">
+                <Setter Property="Background" Value="{DynamicResource ThemeAccentTint}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+            </Style>
+            <Style Selector="^:selected:pointerover /template/ Border#PART_Border">
+                <Setter Property="Background" Value="{DynamicResource ThemeAccentTintHover}"/>
+            </Style>
+            <Style Selector="^:selected /template/ Border#PART_Check">
+                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+            </Style>
+            <Style Selector="^:selected /template/ Path#PART_Mark">
+                <Setter Property="IsVisible" Value="True"/>
+            </Style>
+        </ControlTheme>
+
+        <ControlTheme x:Key="GhostButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextButton}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderStrong}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border x:Name="PART_Border" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="4" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#PART_Border">
+                <Setter Property="Background" Value="{DynamicResource ThemeSurfaceHover}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderHoverStrong}"/>
+            </Style>
+            <Style Selector="^:pressed /template/ Border#PART_Border">
+                <Setter Property="Background" Value="{DynamicResource ThemeSurfacePressed}"/>
+            </Style>
+        </ControlTheme>
+
+        <ControlTheme x:Key="LinkButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="6,2"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border x:Name="PART_Border" Background="{TemplateBinding Background}" CornerRadius="4"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Content="{TemplateBinding Content}" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#PART_Border">
+                <Setter Property="Background" Value="{DynamicResource ThemeSurfaceHover}"/>
+            </Style>
+        </ControlTheme>
+    </Window.Resources>
+
+    <Window.Styles>
+        <!-- Search keeps the recessed input surface in every state; Fluent's focused background is near black. -->
+        <Style Selector="TextBox#Search /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceInput}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        <Style Selector="TextBox#Search:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceInput}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderHover}"/>
+        </Style>
+        <Style Selector="TextBox#Search:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceInput}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style Selector="ListBoxItem Border.id">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderMuted}"/>
+        </Style>
+        <Style Selector="ListBoxItem TextBlock.id">
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextTitle}"/>
+        </Style>
+        <Style Selector="ListBoxItem:selected Border.id">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+
+        <Style Selector="Border#CounterBadge">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceRaised}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}"/>
+        </Style>
+        <Style Selector="Border#CounterBadge TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextLabel}"/>
+        </Style>
+        <Style Selector="Border#CounterBadge.active">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccentTintStrong}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+        </Style>
+        <Style Selector="Border#CounterBadge.active TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextTitle}"/>
+        </Style>
+        <Style Selector="ListBoxItem:selected TextBlock.name">
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextTitle}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="Button.add:disabled /template/ Border#PART_Border">
+            <Setter Property="Background" Value="{DynamicResource ThemeButtonPrimary}"/>
+        </Style>
+        <Style Selector="Button.add:disabled">
+            <Setter Property="Opacity" Value="0.4"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid Margin="24,20,24,20" RowDefinitions="Auto,Auto,*,Auto">
+        <StackPanel Spacing="4">
+            <TextBlock Text="{DynamicResource PawnData.PickerTitle}" FontSize="18" FontWeight="SemiBold"
+                       Foreground="{DynamicResource ThemeTextTitle}"/>
+            <TextBlock Text="{DynamicResource PawnData.PickerHint}" FontSize="12.5"
+                       Foreground="{DynamicResource ThemeTextHint}"/>
         </StackPanel>
+
+        <TextBox x:Name="Search" Grid.Row="1" Margin="0,16,0,12" Height="40" VerticalContentAlignment="Center"
+                 Padding="4,0,10,0" Watermark="{DynamicResource PawnData.SearchWatermark}">
+            <TextBox.InnerLeftContent>
+                <Path Margin="12,0,6,0" Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center"
+                      Data="M 6.5,1 A 5.5,5.5 0 1 1 6.5,12 A 5.5,5.5 0 1 1 6.5,1 Z M 10.5,10.5 L 15,15"
+                      Stroke="{DynamicResource ThemeTextHint}" StrokeThickness="1.6" StrokeLineCap="Round"/>
+            </TextBox.InnerLeftContent>
+        </TextBox>
+
+        <Border Grid.Row="2" Background="{DynamicResource ThemeSurfaceCard}" BorderBrush="{DynamicResource ThemeBorder}"
+                BorderThickness="1" CornerRadius="8" ClipToBounds="True">
+            <Panel>
+                <ListBox x:Name="Choices" SelectionMode="Multiple,Toggle" Background="Transparent" Padding="6,6,14,4"
+                         ItemContainerTheme="{StaticResource ChoiceItem}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="local:PawnChoice">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <Border Classes="id" MinWidth="46" Height="24" Padding="8,0" CornerRadius="4"
+                                        BorderThickness="1">
+                                    <TextBlock Classes="id" Text="{Binding Id}" FontFamily="Consolas,Menlo,monospace"
+                                               FontSize="12.5" FontWeight="Bold" HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Classes="name" Text="{Binding Name}" FontSize="13.5" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource ThemeTextBody}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock x:Name="Empty" Text="{DynamicResource PawnData.PickerEmptyLabel}" IsVisible="False"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"
+                           Foreground="{DynamicResource ThemeTextHint}"/>
+            </Panel>
+        </Border>
+
+        <Grid Grid.Row="3" Margin="0,16,0,0" ColumnDefinitions="*,Auto">
+            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <Border x:Name="CounterBadge" BorderThickness="1" CornerRadius="4" Padding="10,5">
+                    <TextBlock x:Name="Counter" FontSize="12.5" FontWeight="SemiBold"/>
+                </Border>
+                <Button x:Name="ClearButton" Content="{DynamicResource PawnData.PickerClearButton}" Click="Clear"
+                        Theme="{StaticResource LinkButton}" IsVisible="False"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button Content="{DynamicResource Common.Cancel}" Click="Cancel" Theme="{StaticResource GhostButton}"/>
+                <Button x:Name="AddButton" Classes="add" Content="{DynamicResource PawnData.AddButton}" Click="Apply"
+                        Padding="24,0" IsEnabled="False" Theme="{StaticResource SecondaryButton}"/>
+            </StackPanel>
+        </Grid>
     </Grid>
 </Window>

@@ -958,6 +958,24 @@
   <data name="PawnData.PawnNameWatermark" xml:space="preserve">
     <value>e.g. mon_Goblin_m00</value>
   </data>
+  <data name="PawnData.PickerClearButton" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="PawnData.PickerEmptyLabel" xml:space="preserve">
+    <value>No animations found</value>
+  </data>
+  <data name="PawnData.PickerHint" xml:space="preserve">
+    <value>Click to select one or more animations.</value>
+  </data>
+  <data name="PawnData.PickerSelectedLabel.One" xml:space="preserve">
+    <value>{count} selected</value>
+  </data>
+  <data name="PawnData.PickerSelectedLabel.Other" xml:space="preserve">
+    <value>{count} selected</value>
+  </data>
+  <data name="PawnData.PickerTitle" xml:space="preserve">
+    <value>Add animations</value>
+  </data>
   <data name="PawnData.RemoveButton" xml:space="preserve">
     <value>Remove</value>
   </data>
