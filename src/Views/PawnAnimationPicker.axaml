@@ -1,0 +1,13 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="L2Toolkit.Views.PawnAnimationPicker" Title="{DynamicResource PawnData.ChooseButton}"
+        Width="480" Height="510" MinWidth="320" MinHeight="280" WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False" Background="{DynamicResource ThemeSurfacePage}">
+    <Grid Margin="20" RowDefinitions="Auto,*,Auto">
+        <TextBox x:Name="Search" Watermark="{DynamicResource PawnData.SearchWatermark}"/>
+        <ListBox x:Name="Choices" Grid.Row="1" Margin="0,12"/>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button Content="{DynamicResource Common.Cancel}" Click="Cancel"/>
+            <Button Content="{DynamicResource PawnData.AddButton}" Click="Apply" Theme="{StaticResource PrimaryButton}"/>
+        </StackPanel>
+    </Grid>
+</Window>

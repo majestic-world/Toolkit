@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Templates;
+using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using L2Toolkit.Data;
@@ -19,8 +19,7 @@ namespace L2Toolkit.Views
 
         private PawnAnimationLine _line = new();
         private readonly SortedDictionary<int, TextBox> _fields = new();
-        private readonly Dictionary<int, StackPanel> _groups = new();
-        private readonly SortedSet<int> _pending = new();
+        private readonly Dictionary<int, (StackPanel Section, UniformGrid Inputs)> _groups = new();
 
         public PawnDataControl()
         {
@@ -33,17 +32,6 @@ namespace L2Toolkit.Views
             };
             GenerateButton.Click += Generate;
             PawnNameTextBox.TextChanged += (_, _) => InvalidateOutput();
-            Search.TextChanged += (_, _) => Filter();
-            Choices.ItemTemplate = new FuncDataTemplate<int>((family, _) =>
-            {
-                var check = new CheckBox { Content = PawnAnimations.OptionLabel(family), IsChecked = _pending.Contains(family) };
-                check.IsCheckedChanged += (_, _) =>
-                {
-                    if (check.IsChecked == true) _pending.Add(family);
-                    else _pending.Remove(family);
-                };
-                return check;
-            });
             CopiarButton.IsEnabled = false;
             CopiarButton.Click += CopiarButton_Click;
         }
@@ -69,45 +57,27 @@ namespace L2Toolkit.Views
             ErrorText.Text = null;
         }
 
-        private void OpenPicker(object? sender, RoutedEventArgs e)
+        private async void OpenPicker(object? sender, RoutedEventArgs e)
         {
-            ClosePanels(sender, e);
-            Picker.IsVisible = true;
-            Search.Text = null;
-            Filter();
-            Search.Focus();
-        }
-
-        private void Filter()
-        {
-            if (!Picker.IsVisible) return;
-            string query = Search.Text?.Trim() ?? "";
-            var matches = new List<int>();
-            for (int id = 0; id < PawnAnimations.Count; id = PawnAnimations.Last(id) + 1)
-                if (!_groups.ContainsKey(id) && PawnAnimations.Matches(id, query)) matches.Add(id);
-            Choices.ItemsSource = matches;
-        }
-
-        private void ApplyChoices(object? sender, RoutedEventArgs e)
-        {
-            foreach (int family in _pending)
+            if (TopLevel.GetTopLevel(this) is not Window owner) return;
+            var picker = new PawnAnimationPicker(_groups.Keys.ToHashSet());
+            var selected = await picker.ShowDialog<SortedSet<int>?>(owner);
+            if (selected is not { Count: > 0 }) return;
+            foreach (int family in selected)
                 for (int id = family; id <= PawnAnimations.Last(family); id++)
                     AddField(id, "");
-            if (_pending.Count > 0) InvalidateOutput();
-            ClosePanels(sender, e);
+            InvalidateOutput();
         }
 
-        private void ClosePanels(object? sender, RoutedEventArgs e)
+        private void CloseImport(object? sender, RoutedEventArgs e)
         {
-            Picker.IsVisible = ImportPanel.IsVisible = ImportError.IsVisible = false;
-            Choices.ItemsSource = null;
-            _pending.Clear();
+            ImportPanel.IsVisible = ImportError.IsVisible = false;
             SourceLine.Text = null;
         }
 
         private void OpenImport(object? sender, RoutedEventArgs e)
         {
-            ClosePanels(sender, e);
+            CloseImport(sender, e);
             ImportPanel.IsVisible = true;
             SourceLine.Focus();
         }
@@ -128,7 +98,7 @@ namespace L2Toolkit.Views
             foreach (var (id, slots) in parsed.Entries)
                 AddField(id, string.Join('\n', slots.Select(pair => FormattableString.Invariant($"{pair.Key}={pair.Value}"))));
             InvalidateOutput();
-            ClosePanels(sender, e);
+            CloseImport(sender, e);
         }
 
         private void AddField(int id, string value)
@@ -136,35 +106,42 @@ namespace L2Toolkit.Views
             int family = PawnAnimations.Family(id);
             if (!_groups.TryGetValue(family, out var group))
             {
-                group = new StackPanel { Spacing = 4 };
+                var section = new StackPanel { Spacing = 4 };
+                var inputs = new UniformGrid { Columns = 1 };
+                if (PawnAnimations.Last(family) != family)
+                    inputs.SizeChanged += (_, args) =>
+                        inputs.Columns = Math.Clamp((int)(args.NewSize.Width / 210), 1, 3);
+                group = (section, inputs);
                 _groups.Add(family, group);
-                Fields.Children.Add(group);
+                Fields.Children.Add(section);
                 var heading = new DockPanel();
                 var remove = new Button { [!ContentControl.ContentProperty] = AppLanguage.Bind(LocKey.PawnData.RemoveButton) };
                 DockPanel.SetDock(remove, Dock.Right);
                 remove.Click += (_, _) => RemoveFamily(family);
                 heading.Children.Add(remove);
                 heading.Children.Add(new TextBlock { Text = PawnAnimations.OptionLabel(family) });
-                group.Children.Add(heading);
+                section.Children.Add(heading);
+                section.Children.Add(inputs);
             }
+            var cell = new StackPanel { Spacing = 4, Margin = new Thickness(0, 0, 8, 4) };
             if (PawnAnimations.Last(family) != family)
-                group.Children.Add(new TextBlock { Text = PawnAnimations.Label(id) });
+                cell.Children.Add(new TextBlock { Text = PawnAnimations.Label(id) });
             var field = new TextBox { AcceptsReturn = true, MaxHeight = 100, Text = value, Watermark = "0=…" };
             field.Classes.Add("FormField");
             field.TextChanged += (_, _) => InvalidateOutput();
             _fields.Add(id, field);
-            group.Children.Add(field);
+            cell.Children.Add(field);
+            group.Inputs.Children.Add(cell);
             EditHint.IsVisible = true;
         }
 
         private void RemoveFamily(int family)
         {
-            Fields.Children.Remove(_groups[family]);
+            Fields.Children.Remove(_groups[family].Section);
             _groups.Remove(family);
             for (int id = family; id <= PawnAnimations.Last(family); id++) _fields.Remove(id);
             EditHint.IsVisible = _fields.Count != 0;
             InvalidateOutput();
-            Filter();
         }
 
         private void Generate(object? sender, RoutedEventArgs e)
