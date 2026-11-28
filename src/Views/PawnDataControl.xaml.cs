@@ -155,7 +155,7 @@ namespace L2Toolkit.Views
                 else section.Children.Add(title);
                 section.Children.Add(inputs);
             }
-            var cell = new StackPanel { Spacing = 4, Margin = new Thickness(0, 0, 8, 4) };
+            var cell = new StackPanel { Spacing = 4, Margin = new Thickness(0, 0, 8, grouped ? 14 : 4) };
             if (grouped)
                 cell.Children.Add(new TextBlock { Text = PawnAnimations.Label(id) });
             var field = new TextBox { AcceptsReturn = true, Text = value };
