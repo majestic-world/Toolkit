@@ -57,7 +57,7 @@
         </Style>
         <Style Selector="TextBox.FormField /template/ Border#PART_BorderElement">
             <Setter Property="Background" Value="{DynamicResource ThemeSurfaceInput}"/>
-            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="CornerRadius" Value="{Binding CornerRadius, RelativeSource={RelativeSource TemplatedParent}}"/>
         </Style>
         <Style Selector="TextBox.FormField:pointerover /template/ Border#PART_BorderElement">
             <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderHover}"/>
@@ -171,9 +171,7 @@
                             </StackPanel>
                             <TextBlock x:Name="EditHint" IsVisible="False" TextWrapping="Wrap"
                                        Text="{DynamicResource PawnData.EditHint}"/>
-                            <ScrollViewer MaxHeight="350" VerticalScrollBarVisibility="Auto">
-                                <StackPanel x:Name="Fields" Spacing="12"/>
-                            </ScrollViewer>
+                            <StackPanel x:Name="Fields" Spacing="12"/>
                             <TextBlock x:Name="ErrorText" TextWrapping="Wrap" Foreground="{DynamicResource ThemeStatusError}"/>
                         </StackPanel>
 

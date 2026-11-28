@@ -34,6 +34,10 @@ namespace L2Toolkit.Views
             PawnNameTextBox.TextChanged += (_, _) => InvalidateOutput();
             CopiarButton.IsEnabled = false;
             CopiarButton.Click += CopiarButton_Click;
+
+            // The common NPC preset uses the first ten special attacks, not the full family.
+            ReadOnlySpan<int> defaults = [1, 2, 8, 9, 20, 21, 22, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 60, 62, 92];
+            foreach (int id in defaults) AddField(id, "");
         }
 
         private async void CopiarButton_Click(object? sender, RoutedEventArgs e)
@@ -114,23 +118,36 @@ namespace L2Toolkit.Views
                 group = (section, inputs);
                 _groups.Add(family, group);
                 Fields.Children.Add(section);
-                var heading = new DockPanel();
-                var remove = new Button { [!ContentControl.ContentProperty] = AppLanguage.Bind(LocKey.PawnData.RemoveButton) };
-                DockPanel.SetDock(remove, Dock.Right);
-                remove.Click += (_, _) => RemoveFamily(family);
-                heading.Children.Add(remove);
-                heading.Children.Add(new TextBlock { Text = PawnAnimations.OptionLabel(family) });
-                section.Children.Add(heading);
+                section.Children.Add(new TextBlock { Text = PawnAnimations.OptionLabel(family) });
                 section.Children.Add(inputs);
             }
             var cell = new StackPanel { Spacing = 4, Margin = new Thickness(0, 0, 8, 4) };
             if (PawnAnimations.Last(family) != family)
                 cell.Children.Add(new TextBlock { Text = PawnAnimations.Label(id) });
-            var field = new TextBox { AcceptsReturn = true, MaxHeight = 100, Text = value, Watermark = "0=…" };
+            var field = new TextBox { AcceptsReturn = true, Text = value };
             field.Classes.Add("FormField");
             field.TextChanged += (_, _) => InvalidateOutput();
             _fields.Add(id, field);
-            cell.Children.Add(field);
+            if (group.Inputs.Children.Count == 0)
+            {
+                var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
+                field.CornerRadius = new CornerRadius(4, 0, 0, 4);
+                var remove = new Button
+                {
+                    [!ContentControl.ContentProperty] = AppLanguage.Bind(LocKey.PawnData.RemoveButton),
+                    CornerRadius = new CornerRadius(0, 4, 4, 0),
+                    Width = double.NaN,
+                    Height = double.NaN,
+                    Padding = new Thickness(10, 0),
+                    VerticalAlignment = Avalonia.Layout.VerticalAlignment.Stretch
+                };
+                remove.Click += (_, _) => RemoveFamily(family);
+                Grid.SetColumn(remove, 1);
+                row.Children.Add(field);
+                row.Children.Add(remove);
+                cell.Children.Add(row);
+            }
+            else cell.Children.Add(field);
             group.Inputs.Children.Add(cell);
             EditHint.IsVisible = true;
         }
