@@ -956,9 +956,6 @@
   <data name="PawnData.ChooseButton" xml:space="preserve">
     <value>Adicionar animações…</value>
   </data>
-  <data name="PawnData.EditHint" xml:space="preserve">
-    <value>Use uma linha por variante: número=sequência.</value>
-  </data>
   <data name="PawnData.EntriesTitle" xml:space="preserve">
     <value>ENTRADAS DE ANIMAÇÃO</value>
   </data>

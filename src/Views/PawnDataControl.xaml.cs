@@ -97,7 +97,6 @@ namespace L2Toolkit.Views
             _fields.Clear();
             _groups.Clear();
             Fields.Children.Clear();
-            EditHint.IsVisible = false;
             PawnNameTextBox.Text = parsed.Name;
             foreach (var (id, slots) in parsed.Entries)
                 AddField(id, string.Join('\n', slots.Select(pair => FormattableString.Invariant($"{pair.Key}={pair.Value}"))));
@@ -158,7 +157,6 @@ namespace L2Toolkit.Views
             }
             else cell.Children.Add(field);
             group.Inputs.Children.Add(cell);
-            EditHint.IsVisible = true;
         }
 
         private Button CreateRemoveButton(int family)
@@ -180,7 +178,6 @@ namespace L2Toolkit.Views
             Fields.Children.Remove(_groups[family].Section);
             _groups.Remove(family);
             for (int id = family; id <= PawnAnimations.Last(family); id++) _fields.Remove(id);
-            EditHint.IsVisible = _fields.Count != 0;
             InvalidateOutput();
         }
 

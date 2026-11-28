@@ -145,26 +145,22 @@
                     <Border Grid.Column="0" Background="{DynamicResource ThemeAccent}"/>
                     <StackPanel Grid.Column="1">
 
-                        <StackPanel Orientation="Horizontal"
-                                    Margin="20,0"
-                                    Height="52"
-                                    Spacing="14"
-                                    VerticalAlignment="Center">
+                        <Grid ColumnDefinitions="*,Auto" Margin="20,0" Height="52">
                             <TextBlock Text="{DynamicResource PawnData.EntriesTitle}"
                                        FontSize="11"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource ThemeTextLabel}"
                                        LetterSpacing="1.5"
                                        VerticalAlignment="Center"/>
-                        </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Spacing="8">
+                                <Button Content="{DynamicResource PawnData.ChooseButton}" Width="NaN" Height="32" Padding="14,0" Click="OpenPicker"/>
+                                <Button Content="{DynamicResource PawnData.ImportButton}" Width="NaN" Height="32" Padding="14,0" Click="OpenImport"/>
+                            </StackPanel>
+                        </Grid>
 
                         <Border Height="1" Background="{DynamicResource ThemeBorder}"/>
 
                         <StackPanel Margin="20,16" Spacing="10">
-                            <WrapPanel>
-                                <Button Content="{DynamicResource PawnData.ChooseButton}" Width="NaN" Padding="16,0" Click="OpenPicker" Margin="0,0,8,0"/>
-                                <Button Content="{DynamicResource PawnData.ImportButton}" Width="NaN" Padding="16,0" Click="OpenImport"/>
-                            </WrapPanel>
                             <StackPanel x:Name="ImportPanel" IsVisible="False" Spacing="6">
                                 <TextBox x:Name="SourceLine" Classes="FormField" AcceptsReturn="True" Height="72"
                                          Watermark="{DynamicResource PawnData.ImportWatermark}"/>
@@ -175,8 +171,6 @@
                                     <Button Content="{DynamicResource Common.Cancel}" Click="CloseImport"/>
                                 </StackPanel>
                             </StackPanel>
-                            <TextBlock x:Name="EditHint" IsVisible="False" TextWrapping="Wrap"
-                                       Text="{DynamicResource PawnData.EditHint}"/>
                             <StackPanel x:Name="Fields" Spacing="12"/>
                             <TextBlock x:Name="ErrorText" TextWrapping="Wrap" Foreground="{DynamicResource ThemeStatusError}"/>
                         </StackPanel>
