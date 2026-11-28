@@ -354,12 +354,10 @@ internal static class PawnAnimations
     public static int Family(int id) => id switch { >= 20 and <= 22 => 20, >= 28 and <= 55 => 28, _ => id };
     public static int Last(int family) => family switch { 20 => 22, 28 => 55, _ => family };
     public static string Label(int id) => $"{id} — {Name(id)}";
-    public static string OptionLabel(int family) => family switch
-    {
-        20 => "20–22 — Attack",
-        28 => "28–55 — Special Attack",
-        _ => Label(family)
-    };
+    public static string FamilyName(int family) => family switch { 20 => "Attack", 28 => "Special Attack", _ => Name(family) };
+    public static string OptionLabel(int family) => Last(family) == family
+        ? Label(family)
+        : $"{family}–{Last(family)} — {FamilyName(family)}";
 
     public static bool Matches(int family, string query)
     {

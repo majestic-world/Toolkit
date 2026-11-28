@@ -136,23 +136,20 @@ namespace L2Toolkit.Views
                 group = (section, inputs);
                 _groups.Add(family, group);
                 Fields.Children.Add(section);
-                var title = new TextBlock { Text = PawnAnimations.OptionLabel(family) };
                 if (grouped)
                 {
-                    var header = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), Margin = new Thickness(0, 8, 8, 6) };
-                    title.FontWeight = Avalonia.Media.FontWeight.SemiBold;
-                    title.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center;
-                    var rule = new Border { Classes = { "familyRule" } };
+                    var header = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto") };
+                    header.Children.Add(new TextBlock { Classes = { "familyTitle" }, Text = PawnAnimations.FamilyName(family) });
+                    var range = new TextBlock { Classes = { "familyRange" }, Text = $"{family}–{PawnAnimations.Last(family)}", Margin = new Thickness(10, 0) };
+                    Grid.SetColumn(range, 1);
+                    header.Children.Add(range);
                     var remove = CreateRemoveButton(family);
-                    remove.Height = 28;
-                    Grid.SetColumn(rule, 1);
+                    remove.CornerRadius = new CornerRadius(0, 4, 4, 0);
                     Grid.SetColumn(remove, 2);
-                    header.Children.Add(title);
-                    header.Children.Add(rule);
                     header.Children.Add(remove);
-                    section.Children.Add(header);
+                    section.Children.Add(new Border { Classes = { "familyHeader" }, Child = header });
                 }
-                else section.Children.Add(title);
+                else section.Children.Add(new TextBlock { Text = PawnAnimations.Label(id) });
                 section.Children.Add(inputs);
             }
             var cell = new StackPanel { Spacing = 4, Margin = new Thickness(0, 0, 8, grouped ? 14 : 4) };
