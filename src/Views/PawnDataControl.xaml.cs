@@ -165,12 +165,23 @@ namespace L2Toolkit.Views
             if (!grouped)
             {
                 var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
-                field.CornerRadius = new CornerRadius(4, 0, 0, 4);
                 var remove = CreateRemoveButton(family);
-                remove.CornerRadius = new CornerRadius(0, 4, 4, 0);
                 Grid.SetColumn(remove, 1);
                 row.Children.Add(field);
                 row.Children.Add(remove);
+                void UpdateButtonLayout()
+                {
+                    bool multiline = field.Text.AsSpan().IndexOfAny('\r', '\n') >= 0;
+                    Grid.SetColumnSpan(field, multiline ? 2 : 1);
+                    field.CornerRadius = multiline ? new CornerRadius(4) : new CornerRadius(4, 0, 0, 4);
+                    remove.CornerRadius = multiline ? new CornerRadius(4) : new CornerRadius(0, 4, 4, 0);
+                    remove.Height = multiline ? 26 : 34;
+                    remove.Margin = multiline ? new Thickness(0, 6, 6, 0) : default;
+                    field.Padding = new Thickness(10, 7, multiline ? remove.Bounds.Width + 16 : 10, 7);
+                }
+                field.TextChanged += (_, _) => UpdateButtonLayout();
+                remove.SizeChanged += (_, _) => UpdateButtonLayout();
+                UpdateButtonLayout();
                 cell.Children.Add(row);
             }
             else cell.Children.Add(field);
@@ -183,9 +194,9 @@ namespace L2Toolkit.Views
             {
                 [!ContentControl.ContentProperty] = AppLanguage.Bind(LocKey.PawnData.RemoveButton),
                 Width = double.NaN,
-                Height = double.NaN,
+                Height = 34,
                 Padding = new Thickness(10, 0),
-                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Stretch
+                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top
             };
             button.Click += (_, _) => RemoveFamily(family);
             return button;
