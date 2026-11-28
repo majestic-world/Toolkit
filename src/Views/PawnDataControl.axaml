@@ -38,6 +38,12 @@
     </UserControl.Resources>
 
     <UserControl.Styles>
+        <Style Selector="Border.familyRule">
+            <Setter Property="Background" Value="{DynamicResource ThemeBorderStrong}"/>
+            <Setter Property="Height" Value="1"/>
+            <Setter Property="Margin" Value="12,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
 
         <!-- Form TextBox: dark input field -->
         <Style Selector="TextBox.FormField">

@@ -108,40 +108,49 @@ namespace L2Toolkit.Views
         private void AddField(int id, string value)
         {
             int family = PawnAnimations.Family(id);
+            bool grouped = PawnAnimations.Last(family) != family;
             if (!_groups.TryGetValue(family, out var group))
             {
                 var section = new StackPanel { Spacing = 4 };
                 var inputs = new UniformGrid { Columns = 1 };
-                if (PawnAnimations.Last(family) != family)
+                if (grouped)
                     inputs.SizeChanged += (_, args) =>
                         inputs.Columns = Math.Clamp((int)(args.NewSize.Width / 210), 1, 3);
                 group = (section, inputs);
                 _groups.Add(family, group);
                 Fields.Children.Add(section);
-                section.Children.Add(new TextBlock { Text = PawnAnimations.OptionLabel(family) });
+                var title = new TextBlock { Text = PawnAnimations.OptionLabel(family) };
+                if (grouped)
+                {
+                    var header = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), Margin = new Thickness(0, 8, 8, 6) };
+                    title.FontWeight = Avalonia.Media.FontWeight.SemiBold;
+                    title.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center;
+                    var rule = new Border { Classes = { "familyRule" } };
+                    var remove = CreateRemoveButton(family);
+                    remove.Height = 28;
+                    Grid.SetColumn(rule, 1);
+                    Grid.SetColumn(remove, 2);
+                    header.Children.Add(title);
+                    header.Children.Add(rule);
+                    header.Children.Add(remove);
+                    section.Children.Add(header);
+                }
+                else section.Children.Add(title);
                 section.Children.Add(inputs);
             }
             var cell = new StackPanel { Spacing = 4, Margin = new Thickness(0, 0, 8, 4) };
-            if (PawnAnimations.Last(family) != family)
+            if (grouped)
                 cell.Children.Add(new TextBlock { Text = PawnAnimations.Label(id) });
             var field = new TextBox { AcceptsReturn = true, Text = value };
             field.Classes.Add("FormField");
             field.TextChanged += (_, _) => InvalidateOutput();
             _fields.Add(id, field);
-            if (group.Inputs.Children.Count == 0)
+            if (!grouped)
             {
                 var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
                 field.CornerRadius = new CornerRadius(4, 0, 0, 4);
-                var remove = new Button
-                {
-                    [!ContentControl.ContentProperty] = AppLanguage.Bind(LocKey.PawnData.RemoveButton),
-                    CornerRadius = new CornerRadius(0, 4, 4, 0),
-                    Width = double.NaN,
-                    Height = double.NaN,
-                    Padding = new Thickness(10, 0),
-                    VerticalAlignment = Avalonia.Layout.VerticalAlignment.Stretch
-                };
-                remove.Click += (_, _) => RemoveFamily(family);
+                var remove = CreateRemoveButton(family);
+                remove.CornerRadius = new CornerRadius(0, 4, 4, 0);
                 Grid.SetColumn(remove, 1);
                 row.Children.Add(field);
                 row.Children.Add(remove);
@@ -150,6 +159,20 @@ namespace L2Toolkit.Views
             else cell.Children.Add(field);
             group.Inputs.Children.Add(cell);
             EditHint.IsVisible = true;
+        }
+
+        private Button CreateRemoveButton(int family)
+        {
+            var button = new Button
+            {
+                [!ContentControl.ContentProperty] = AppLanguage.Bind(LocKey.PawnData.RemoveButton),
+                Width = double.NaN,
+                Height = double.NaN,
+                Padding = new Thickness(10, 0),
+                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Stretch
+            };
+            button.Click += (_, _) => RemoveFamily(family);
+            return button;
         }
 
         private void RemoveFamily(int family)
