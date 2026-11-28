@@ -995,6 +995,9 @@
   <data name="PawnData.RemoveButton" xml:space="preserve">
     <value>Remover</value>
   </data>
+  <data name="PawnData.ResetButton" xml:space="preserve">
+    <value>Restaurar padrão</value>
+  </data>
   <data name="PawnData.SearchWatermark" xml:space="preserve">
     <value>Buscar por nome ou ID</value>
   </data>

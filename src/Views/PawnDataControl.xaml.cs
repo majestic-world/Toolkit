@@ -35,9 +35,21 @@ namespace L2Toolkit.Views
             CopiarButton.IsEnabled = false;
             CopiarButton.Click += CopiarButton_Click;
 
+            AddDefaultFields();
+        }
+
+        private void AddDefaultFields()
+        {
             // The common NPC preset uses the first ten special attacks, not the full family.
             ReadOnlySpan<int> defaults = [1, 2, 8, 9, 20, 21, 22, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 60, 62, 92];
             foreach (int id in defaults) AddField(id, "");
+        }
+
+        private void ResetEditor(object? sender, RoutedEventArgs e)
+        {
+            ReplaceLine(new PawnAnimationLine());
+            AddDefaultFields();
+            CloseImport(sender, e);
         }
 
         private async void CopiarButton_Click(object? sender, RoutedEventArgs e)
@@ -93,15 +105,21 @@ namespace L2Toolkit.Views
                 ImportError.IsVisible = true;
                 return;
             }
-            _line = parsed;
+            ReplaceLine(parsed);
+            foreach (var (id, slots) in parsed.Entries)
+                AddField(id, string.Join('\n', slots.Select(pair => FormattableString.Invariant($"{pair.Key}={pair.Value}"))));
+            CloseImport(sender, e);
+        }
+
+        private void ReplaceLine(PawnAnimationLine line)
+        {
+            _line = line;
             _fields.Clear();
             _groups.Clear();
             Fields.Children.Clear();
-            PawnNameTextBox.Text = parsed.Name;
-            foreach (var (id, slots) in parsed.Entries)
-                AddField(id, string.Join('\n', slots.Select(pair => FormattableString.Invariant($"{pair.Key}={pair.Value}"))));
+            PawnNameTextBox.Text = line.Name;
+            _dispatcherTimer.Stop();
             InvalidateOutput();
-            CloseImport(sender, e);
         }
 
         private void AddField(int id, string value)

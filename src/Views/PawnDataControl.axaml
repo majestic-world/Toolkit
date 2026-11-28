@@ -155,6 +155,7 @@
                             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Spacing="8">
                                 <Button Content="{DynamicResource PawnData.ChooseButton}" Width="NaN" Height="32" Padding="14,0" Click="OpenPicker"/>
                                 <Button Content="{DynamicResource PawnData.ImportButton}" Width="NaN" Height="32" Padding="14,0" Click="OpenImport"/>
+                                <Button Content="{DynamicResource PawnData.ResetButton}" Width="NaN" Height="32" Padding="14,0" Click="ResetEditor"/>
                             </StackPanel>
                         </Grid>
 
