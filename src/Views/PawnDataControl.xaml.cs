@@ -246,24 +246,17 @@ namespace L2Toolkit.Views
                 return;
             }
             _line.Entries.Clear();
-            List<string>? missing = null;
             foreach (var (id, input) in _fields)
             {
+                var text = input.Text.AsSpan();
+                if (text.IsWhiteSpace()) continue;
                 var slots = new SortedDictionary<int, string>();
-                if (!TryReadVariants(input.Text.AsSpan(), slots))
+                if (!TryReadVariants(text, slots))
                 {
                     LiveText.Set(ErrorText, () => Loc.PawnData.VariantError(PawnAnimations.Label(id)));
                     return;
                 }
                 if (slots.Count != 0) _line.Entries.Add(id, slots);
-                else if (PawnAnimations.Family(id) != PawnAnimations.Last(PawnAnimations.Family(id)))
-                    (missing ??= new()).Add(PawnAnimations.Label(id));
-            }
-            if (missing != null)
-            {
-                string members = string.Join(", ", missing);
-                LiveText.Set(ErrorText, () => Loc.PawnData.MissingError(members));
-                return;
             }
             _line.Name = name;
             OutputTextBox.Text = _line.Serialize();

@@ -943,9 +943,6 @@
   <data name="PawnData.ImportWatermark" xml:space="preserve">
     <value>Paste the line from pawnanim_data_begin through pawnanim_data_end</value>
   </data>
-  <data name="PawnData.MissingError" xml:space="preserve">
-    <value>Enter at least one sequence for: {members}.</value>
-  </data>
   <data name="PawnData.NameError" xml:space="preserve">
     <value>Enter a valid pawn name without brackets.</value>
   </data>

@@ -974,9 +974,6 @@
   <data name="PawnData.ImportWatermark" xml:space="preserve">
     <value>Cole a linha de pawnanim_data_begin até pawnanim_data_end</value>
   </data>
-  <data name="PawnData.MissingError" xml:space="preserve">
-    <value>Preencha pelo menos uma sequência em: {members}.</value>
-  </data>
   <data name="PawnData.NameError" xml:space="preserve">
     <value>Informe um nome de pawn válido, sem colchetes.</value>
   </data>
