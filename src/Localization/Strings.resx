@@ -1008,7 +1008,7 @@
     <value>Animações de NPC</value>
   </data>
   <data name="PawnData.VariantError" xml:space="preserve">
-    <value>Revise {member}: use número=sequência, sem repetir variantes.</value>
+    <value>Revise {member}: separe as sequências com ; ou informe número=sequência por linha, sem repetir números.</value>
   </data>
 
   <!-- ═══ PrimeShop ═══ -->

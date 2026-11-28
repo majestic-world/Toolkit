@@ -977,7 +977,7 @@
     <value>NPC animations</value>
   </data>
   <data name="PawnData.VariantError" xml:space="preserve">
-    <value>Check {member}: use number=sequence without duplicate variants.</value>
+    <value>Check {member}: separate sequences with ; or enter one number=sequence per line without duplicate numbers.</value>
   </data>
 
   <!-- ═══ PrimeShop ═══ -->

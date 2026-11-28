@@ -199,6 +199,32 @@ namespace L2Toolkit.Views
             InvalidateOutput();
         }
 
+        private static bool TryReadVariants(ReadOnlySpan<char> text, SortedDictionary<int, string> slots)
+        {
+            if (!text.Contains('='))
+            {
+                foreach (var range in text.SplitAny(";\r\n"))
+                {
+                    var sequence = text[range].Trim();
+                    if (sequence.IsEmpty) continue;
+                    if (!PawnAnimationLine.ValidName(sequence)) return false;
+                    slots.Add(slots.Count, sequence.ToString());
+                }
+                return true;
+            }
+
+            foreach (var row in text.EnumerateLines())
+            {
+                if (row.IsWhiteSpace()) continue;
+                int separator = row.IndexOf('=');
+                if (separator <= 0 || !int.TryParse(row[..separator].Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out int slot))
+                    return false;
+                var sequence = row[(separator + 1)..];
+                if (!PawnAnimationLine.ValidName(sequence) || !slots.TryAdd(slot, sequence.ToString())) return false;
+            }
+            return true;
+        }
+
         private void Generate(object? sender, RoutedEventArgs e)
         {
             InvalidateOutput();
@@ -213,16 +239,10 @@ namespace L2Toolkit.Views
             foreach (var (id, input) in _fields)
             {
                 var slots = new SortedDictionary<int, string>();
-                foreach (var row in (input.Text ?? "").AsSpan().EnumerateLines())
+                if (!TryReadVariants(input.Text.AsSpan(), slots))
                 {
-                    if (row.IsWhiteSpace()) continue;
-                    int separator = row.IndexOf('=');
-                    if (separator <= 0 || !int.TryParse(row[..separator].Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out int slot)
-                        || !PawnAnimationLine.ValidName(row[(separator + 1)..]) || !slots.TryAdd(slot, row[(separator + 1)..].ToString()))
-                    {
-                        LiveText.Set(ErrorText, () => Loc.PawnData.VariantError(PawnAnimations.Label(id)));
-                        return;
-                    }
+                    LiveText.Set(ErrorText, () => Loc.PawnData.VariantError(PawnAnimations.Label(id)));
+                    return;
                 }
                 if (slots.Count != 0) _line.Entries.Add(id, slots);
                 else if (PawnAnimations.Family(id) != PawnAnimations.Last(PawnAnimations.Family(id)))
