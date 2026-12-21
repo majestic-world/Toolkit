@@ -52,6 +52,12 @@
       <SolidColorBrush x:Key="ThemeAccentTint" Color="#162840"/>
       <SolidColorBrush x:Key="ThemeAccentTintHover" Color="#1E3049"/>
       <SolidColorBrush x:Key="ThemeAccentTintStrong" Color="#243A54"/>
+      <!-- Segmented toggle (EnchantEffect Weapon/Armor): track, active segment and its text. -->
+      <SolidColorBrush x:Key="ThemeSegmentTrack" Color="#252525"/>
+      <SolidColorBrush x:Key="ThemeSegmentActive" Color="#1E3049"/>
+      <SolidColorBrush x:Key="ThemeSegmentActiveHover" Color="#243A54"/>
+      <SolidColorBrush x:Key="ThemeSegmentActivePressed" Color="#162840"/>
+      <SolidColorBrush x:Key="ThemeSegmentActiveText" Color="#5B9BD5"/>
       <SolidColorBrush x:Key="ThemeSuccess" Color="#52C97A"/>
       <SolidColorBrush x:Key="ThemeSuccessBg" Color="#142B1A"/>
       <SolidColorBrush x:Key="ThemeSuccessBorder" Color="#245230"/>
@@ -155,6 +161,11 @@
       <SolidColorBrush x:Key="ThemeAccentTint" Color="#EEF0F3"/>
       <SolidColorBrush x:Key="ThemeAccentTintHover" Color="#E7E9ED"/>
       <SolidColorBrush x:Key="ThemeAccentTintStrong" Color="#E1E4E9"/>
+      <SolidColorBrush x:Key="ThemeSegmentTrack" Color="#EEF0F3"/>
+      <SolidColorBrush x:Key="ThemeSegmentActive" Color="#1A1D23"/>
+      <SolidColorBrush x:Key="ThemeSegmentActiveHover" Color="#2D3139"/>
+      <SolidColorBrush x:Key="ThemeSegmentActivePressed" Color="#3A3F48"/>
+      <SolidColorBrush x:Key="ThemeSegmentActiveText" Color="#FFFFFF"/>
       <SolidColorBrush x:Key="ThemeSuccess" Color="#1E8E4E"/>
       <SolidColorBrush x:Key="ThemeSuccessBg" Color="#E6F4EA"/>
       <SolidColorBrush x:Key="ThemeSuccessBorder" Color="#B7DFC4"/>

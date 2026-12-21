@@ -69,8 +69,8 @@
 
        <!-- Mode toggle button themes -->
        <ControlTheme x:Key="ModeButtonActive" TargetType="Button">
-           <Setter Property="Background" Value="{DynamicResource ThemeAccentTintHover}"/>
-           <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}"/>
+           <Setter Property="Background" Value="{DynamicResource ThemeSegmentActive}"/>
+           <Setter Property="Foreground" Value="{DynamicResource ThemeSegmentActiveText}"/>
            <Setter Property="BorderThickness" Value="0"/>
            <Setter Property="CornerRadius" Value="4"/>
            <Setter Property="Cursor" Value="Hand"/>
@@ -89,10 +89,10 @@
                </ControlTemplate>
            </Setter>
            <Style Selector="^:pointerover /template/ Border#PART_Border">
-               <Setter Property="Background" Value="{DynamicResource ThemeAccentTintStrong}"/>
+               <Setter Property="Background" Value="{DynamicResource ThemeSegmentActiveHover}"/>
            </Style>
            <Style Selector="^:pressed /template/ Border#PART_Border">
-               <Setter Property="Background" Value="{DynamicResource ThemeAccentTint}"/>
+               <Setter Property="Background" Value="{DynamicResource ThemeSegmentActivePressed}"/>
            </Style>
        </ControlTheme>
        <ControlTheme x:Key="ModeButtonInactive" TargetType="Button">
@@ -162,7 +162,7 @@
            </StackPanel>
 
            <!-- Mode toggle -->
-           <Border Background="{DynamicResource ThemeSurfaceInput}" CornerRadius="8" Padding="4">
+           <Border Background="{DynamicResource ThemeSegmentTrack}" CornerRadius="8" Padding="4">
                <Grid ColumnDefinitions="*,4,*">
                    <Button x:Name="WeaponModeBtn" Grid.Column="0"
                            Theme="{StaticResource ModeButtonActive}"
