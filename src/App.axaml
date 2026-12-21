@@ -11,10 +11,10 @@
                 <ColorPaletteResources x:Key="Light" Accent="#FF1A1D23"/>
             </FluentTheme.Palettes>
         </FluentTheme>
-        <!-- O template Fluent fixa Opacity="0.5" no watermark (não sobrescrevível por estilo);
-             ThemeWatermark (branco no Dark, preto no Light) a 50% fica legível sobre os campos, contraste ~5:1. -->
+        <!-- Watermark em repouso: o template Fluent herda o Foreground da caixa (a 50%); este estilo usa a cor de
+             placeholder do tema. Hover e foco usam os recursos TextControlPlaceholderForeground* de Themes/Colors.axaml. -->
         <Style Selector="TextBox /template/ TextBlock#PART_Watermark">
-            <Setter Property="Foreground" Value="{DynamicResource ThemeWatermark}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextControlPlaceholderForeground}"/>
         </Style>
     </Application.Styles>
 
