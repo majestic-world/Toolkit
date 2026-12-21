@@ -57,7 +57,16 @@ A publicação padrão fica em `build/Release/<rid>/publish/` e os logs em `buil
 - **Instalador do Windows (x64):** com Inno Setup 6, rode `make dist`. O arquivo fica em `Setup/L2 Toolkit Installer.exe`.
 - **Imagem de disco do macOS:** instale `create-dmg` (`brew install create-dmg`) e rode `pwsh -File scripts/build.ps1 -Platform macos -Installer`. O `L2 Toolkit.dmg` fica na pasta de publicação.
 
-Para lançar uma versão, atualize `APP_VERSION` no `.env`, publique a tag com o mesmo valor e anexe o instalador gerado por `make dist`. O app exibe as notas da release e, no Windows, baixa e abre o instalador só após confirmação.
+Para lançar uma versão, atualize `APP_VERSION` no `.env` (acima da release mais recente), faça commit na `main` e envie ao `origin`. Depois, com o [GitHub CLI](https://cli.github.com/) autenticado (`gh auth login`) e permissão de escrita no repositório:
+
+```sh
+make deploy-preview   # gera o instalador e mostra tag, anexo, tamanho, SHA-256 e URL; não publica nem exige gh
+make deploy           # publica a release <APP_VERSION> como Latest
+```
+
+O `make deploy` exige a `main` limpa e igual a `origin/main`, uma tag nova e uma versão acima da Latest. Ele roda `make dist`, confere a versão do instalador, cria um rascunho com o anexo `L2.Toolkit.Installer.exe`, compara tamanho e SHA-256 no GitHub e só então publica a release como Latest. Se algo falhar depois do envio, o rascunho fica em [Releases](https://github.com/majestic-world/Toolkit/releases) sem alcançar os apps instalados: apague-o e rode `make deploy` de novo.
+
+O app exibe as notas da release e, no Windows, baixa e abre o instalador só após confirmação.
 
 ## Licença
 

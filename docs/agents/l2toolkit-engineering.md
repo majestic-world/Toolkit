@@ -7,6 +7,7 @@ Read `CONTEXT.md` first. This reference preserves the engineering constraints th
 L2Toolkit is a single-window Avalonia desktop suite for Lineage 2 server developers. It has more than fifteen data-processing tools and targets .NET 10 with nullable reference types enabled.
 
 - Build/run in development: `make run` (`dotnet run --project src`; `dotnet build` at the root uses `L2Toolkit.sln`)
+- Release deploy: `make deploy-preview` (build + plan, no publish, no auth) and `make deploy` (`scripts/deploy.ps1` → `scripts/github-release.ps1`). Never run `make deploy` without explicit authorization: it creates the tag and the Latest release that installed apps pick up.
 - Release publish: `make build` (Windows), `make macos`, `make linux`, `make dist` (Windows + Inno Setup installer). They run `scripts/build.ps1` under PowerShell 7; Native AOT must run on the target OS. Publish output: `build/Release/<rid>/publish/`; Windows installer: `Setup/L2 Toolkit Installer.exe` at the repository root (git-ignored); tool logs: `build/logs/<rid>/`.
 - Build outputs: `Directory.Build.props` sends everything to `build/` (`build/<Config>/[<rid>/]`, intermediates in `build/obj/`, no target-framework folder). There are no `bin/` or `obj/` folders; do not reintroduce paths to them.
 - App version: `APP_VERSION` in `.env` is the only source. `L2Toolkit.csproj` turns it into the assembly/file/informational version (the titlebar badge reads the informational version), and `scripts/build.ps1` passes it to Inno Setup (`/DMyAppVersion`) and the macOS bundle `Info.plist`. Do not hardcode versions elsewhere; `Setup.iss` refuses to compile without the define.
@@ -123,6 +124,8 @@ The scanners are heuristics: text that flows through variables or helpers is not
 - Nothing downloads without consent. On open (`MainWindow`) and from Configurações → APLICATIVO → "Verificar atualizações", an available release opens `MainWindow.PromptUpdate`: a modal with current → new version, release name, publish date, installer size and the release notes (GitHub `body`), plus "Ver no GitHub", "Agora não" and "Atualizar agora". Declining just closes it; the next open asks again.
 - `DownloadAsync` saves to `%TEMP%\L2Toolkit`, checks size and the asset's GitHub `digest` (SHA-256). `LaunchInstaller` opens the installer wizard (`/SP- /NORESTART /CLOSEAPPLICATIONS`, not silent) and the app shuts down right after; the wizard ends on the Finished page with the "Abrir L2 Toolkit" checkbox (`postinstall` entry in `Setup.iss`), same as a manual install. The next start deletes leftover installers.
 - After "Atualizar agora" the same modal switches to download progress and can cancel the download. Outside Windows there is no installer: confirming opens the release page.
+
+`make deploy` keeps this contract: tag = `APP_VERSION` without prefix, title = tag, exactly one `.exe` asset named `L2.Toolkit.Installer.exe` (the client takes the first `.exe`), uploaded as a draft, checked for size and `digest` on GitHub, then published with `make_latest=true`. It refuses a version at or below the current Latest (same `System.Version` comparison as the client). Do not change `AppUpdater` to fit the pipeline; installed versions already depend on this shape.
 
 ## Embedded tables
 
