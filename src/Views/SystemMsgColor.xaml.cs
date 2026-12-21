@@ -339,7 +339,7 @@ public partial class SystemMsgColor : UserControl
         badge.Child = new TextBlock
         {
             Text       = $"#{entry.Id}",
-            FontSize   = 11,
+            FontSize   = 13,
             FontFamily = new FontFamily("Consolas,Courier New,monospace"),
             [!TextElement.ForegroundProperty] = AppTheme.Brush("ThemeAccent")
         };
@@ -367,7 +367,7 @@ public partial class SystemMsgColor : UserControl
             IsHitTestVisible         = false,
             Text                     = entry.ColorRgb,
             FontFamily               = new FontFamily("Consolas,Courier New,monospace"),
-            FontSize                 = 12,
+            FontSize                 = 13,
             VerticalContentAlignment = VerticalAlignment.Center,
             [!Border.BackgroundProperty]               = AppTheme.Brush("ThemeSurfaceInput"),
             [!TextElement.ForegroundProperty]               = AppTheme.Brush("ThemeTextBody"),
@@ -395,7 +395,7 @@ public partial class SystemMsgColor : UserControl
         var msgText = new TextBlock
         {
             Text              = entry.MessageText,
-            FontSize          = 12,
+            FontSize          = 13,
             [!TextElement.ForegroundProperty]        = AppTheme.Brush("ThemeTextIcon"),
             VerticalAlignment = VerticalAlignment.Center,
             TextTrimming      = TextTrimming.CharacterEllipsis,
@@ -607,7 +607,7 @@ public partial class SystemMsgColor : UserControl
         var nameLbl = new TextBlock
         {
             Text              = name,
-            FontSize          = 11,
+            FontSize          = 13,
             [!TextElement.ForegroundProperty]        = AppTheme.Brush("ThemeTextIcon"),
             VerticalAlignment = VerticalAlignment.Center,
             MaxWidth          = 90,
@@ -709,7 +709,7 @@ public partial class SystemMsgColor : UserControl
         {
             Text                = $"#{hex6}",
             FontFamily          = new FontFamily("Consolas,Courier New,monospace"),
-            FontSize            = 10,
+            FontSize            = 13,
             [!TextElement.ForegroundProperty]          = AppTheme.Brush("ThemeTextIcon"),
             HorizontalAlignment = HorizontalAlignment.Center
         };
@@ -834,7 +834,7 @@ public partial class SystemMsgColor : UserControl
             IsReadOnly               = true,
             IsHitTestVisible         = false,
             FontFamily               = new FontFamily("Consolas,Courier New,monospace"),
-            FontSize                 = 12,
+            FontSize                 = 13,
             Height                   = 28,
             VerticalContentAlignment = VerticalAlignment.Center,
             [!Border.BackgroundProperty]               = AppTheme.Brush("ThemeSurfaceInput"),

@@ -89,7 +89,7 @@
         <ControlTheme x:Key="LinkButton" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}"/>
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="13"/>
             <Setter Property="Padding" Value="6,2"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
@@ -167,7 +167,7 @@
         <StackPanel Spacing="4">
             <TextBlock Text="{DynamicResource PawnData.PickerTitle}" FontSize="18" FontWeight="SemiBold"
                        Foreground="{DynamicResource ThemeTextTitle}"/>
-            <TextBlock Text="{DynamicResource PawnData.PickerHint}" FontSize="12.5"
+            <TextBlock Text="{DynamicResource PawnData.PickerHint}" FontSize="13"
                        Foreground="{DynamicResource ThemeTextHint}"/>
         </StackPanel>
 
@@ -191,7 +191,7 @@
                                 <Border Classes="id" MinWidth="46" Height="24" Padding="8,0" CornerRadius="4"
                                         BorderThickness="1">
                                     <TextBlock Classes="id" Text="{Binding Id}" FontFamily="Consolas,Menlo,monospace"
-                                               FontSize="12.5" FontWeight="Bold" HorizontalAlignment="Center"
+                                               FontSize="13" FontWeight="Bold" HorizontalAlignment="Center"
                                                VerticalAlignment="Center"/>
                                 </Border>
                                 <TextBlock Classes="name" Text="{Binding Name}" FontSize="13.5" VerticalAlignment="Center"
@@ -209,7 +209,7 @@
         <Grid Grid.Row="3" Margin="0,16,0,0" ColumnDefinitions="*,Auto">
             <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                 <Border x:Name="CounterBadge" BorderThickness="1" CornerRadius="4" Padding="10,5">
-                    <TextBlock x:Name="Counter" FontSize="12.5" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="Counter" FontSize="13" FontWeight="SemiBold"/>
                 </Border>
                 <Button x:Name="ClearButton" Content="{DynamicResource PawnData.PickerClearButton}" Click="Clear"
                         Theme="{StaticResource LinkButton}" IsVisible="False"/>

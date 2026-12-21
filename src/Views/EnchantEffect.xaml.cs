@@ -552,7 +552,7 @@ public partial class EnchantEffect : UserControl
             badge.Child = new TextBlock
             {
                 Text       = $"+{levelNum}",
-                FontSize   = 12,
+                FontSize   = 13,
                 FontWeight = FontWeight.SemiBold,
                 [!TextElement.ForegroundProperty] = AppTheme.Brush(isDanger ? "ThemeDanger" : "ThemeAccent")
             };
@@ -583,7 +583,7 @@ public partial class EnchantEffect : UserControl
             {
                 Text                = "—",
                 [!TextElement.ForegroundProperty]          = AppTheme.Brush("ThemeTextHint"),
-                FontSize            = 12,
+                FontSize            = 13,
                 VerticalAlignment   = VerticalAlignment.Center,
                 HorizontalAlignment = HorizontalAlignment.Right
             };
@@ -644,7 +644,7 @@ public partial class EnchantEffect : UserControl
             badge.Child = new TextBlock
             {
                 Text       = $"+{entry.MinEnchantNum}",
-                FontSize   = 12,
+                FontSize   = 13,
                 FontWeight = FontWeight.SemiBold,
                 [!TextElement.ForegroundProperty] = AppTheme.Brush("ThemeSuccessStrong")
             };
@@ -700,7 +700,7 @@ public partial class EnchantEffect : UserControl
             IsReadOnly               = true,
             IsHitTestVisible         = false,
             FontFamily               = new FontFamily("Consolas,Courier New,monospace"),
-            FontSize                 = 12,
+            FontSize                 = 13,
             Height                   = 28,
             VerticalContentAlignment = VerticalAlignment.Center,
             [!Border.BackgroundProperty]               = AppTheme.Brush("ThemeSurfaceInput"),
@@ -1017,7 +1017,7 @@ public partial class EnchantEffect : UserControl
             var lbl = new TextBlock
             {
                 Text                = $"+{i + 1}",
-                FontSize            = 9,
+                FontSize            = 13,
                 [!TextElement.ForegroundProperty]          = AppTheme.Brush("ThemeTextHint"),
                 HorizontalAlignment = HorizontalAlignment.Center
             };
@@ -1052,7 +1052,7 @@ public partial class EnchantEffect : UserControl
             var lbl = new TextBlock
             {
                 Text                = $"+{entry.MinEnchantNum}",
-                FontSize            = 9,
+                FontSize            = 13,
                 [!TextElement.ForegroundProperty]          = AppTheme.Brush("ThemeTextHint"),
                 HorizontalAlignment = HorizontalAlignment.Center
             };

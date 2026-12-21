@@ -129,7 +129,7 @@
                                    VerticalAlignment="Center"
                                    Text="{DynamicResource SystemMsgColor.BackupWarningTitle}"/>
                     </StackPanel>
-                    <TextBlock Foreground="{DynamicResource ThemeWarning}" FontSize="12" TextWrapping="Wrap"
+                    <TextBlock Foreground="{DynamicResource ThemeWarning}" FontSize="13" TextWrapping="Wrap"
                                Text="{DynamicResource SystemMsgColor.BackupWarningHint}"/>
                 </StackPanel>
             </Border>
@@ -140,14 +140,14 @@
                 <!-- Stats + actions -->
                 <Grid ColumnDefinitions="*,Auto,8,Auto,8,Auto">
                     <TextBlock x:Name="StatsLabel" Grid.Column="0"
-                               Foreground="{DynamicResource ThemeTextHint}" FontSize="12" VerticalAlignment="Center"/>
+                               Foreground="{DynamicResource ThemeTextHint}" FontSize="13" VerticalAlignment="Center"/>
                     <Button x:Name="ClearSelectionBtn" Grid.Column="1" Click="ClearSelection_Click"
                             IsVisible="False"
                             Theme="{StaticResource GhostButton}" Height="30" Padding="12,0">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <PathIcon Width="11" Height="11" VerticalAlignment="Center"
                                       Data="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-                            <TextBlock x:Name="ClearSelectionLabel" FontSize="12" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="ClearSelectionLabel" FontSize="13" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                     <Button Grid.Column="3" Click="CloseFile_Click"
@@ -155,7 +155,7 @@
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <PathIcon Width="11" Height="11" VerticalAlignment="Center"
                                       Data="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-                            <TextBlock Text="{DynamicResource SystemMsgColor.CloseFileButton}" FontSize="12" VerticalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource SystemMsgColor.CloseFileButton}" FontSize="13" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                     <Button x:Name="SaveBtn" Grid.Column="5" Click="SaveFile_Click"
@@ -175,7 +175,7 @@
                                     </Ellipse.RenderTransform>
                                 </Ellipse>
                             </Grid>
-                            <TextBlock x:Name="SaveLabel" Text="{DynamicResource SystemMsgColor.SaveFileButton}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="SaveLabel" Text="{DynamicResource SystemMsgColor.SaveFileButton}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                 </Grid>
@@ -183,17 +183,17 @@
                 <!-- Presets -->
                 <Border Background="{DynamicResource ThemeSurfaceCard}" CornerRadius="8" Padding="12,10">
                     <StackPanel Spacing="8">
-                        <TextBlock Text="{DynamicResource SystemMsgColor.PresetsTitle}" Foreground="{DynamicResource ThemeTextHint}" FontSize="10"
+                        <TextBlock Text="{DynamicResource SystemMsgColor.PresetsTitle}" Foreground="{DynamicResource ThemeTextHint}" FontSize="13"
                                    FontWeight="Bold" LetterSpacing="1"/>
                         <WrapPanel x:Name="PresetWrapPanel"/>
                         <Border Height="1" Background="{DynamicResource ThemeSurfaceRaised}"/>
                         <Grid ColumnDefinitions="Auto,10,150,10,Auto,10,Auto,8,Auto,8,Auto">
-                            <TextBlock Grid.Column="0" Text="{DynamicResource SystemMsgColor.PresetNameLabel}" Foreground="{DynamicResource ThemeTextHint}" FontSize="10"
+                            <TextBlock Grid.Column="0" Text="{DynamicResource SystemMsgColor.PresetNameLabel}" Foreground="{DynamicResource ThemeTextHint}" FontSize="13"
                                        FontWeight="Bold" LetterSpacing="1" VerticalAlignment="Center"/>
                             <TextBox Grid.Column="2" x:Name="PresetNameBox"
                                      Background="{DynamicResource ThemeSurfaceInput}" Foreground="{DynamicResource ThemeTextBody}" BorderBrush="{DynamicResource ThemeBorder}"
                                      BorderThickness="1" CornerRadius="4" Padding="8,0" Height="26"
-                                     FontSize="12" VerticalContentAlignment="Center"
+                                     FontSize="13" VerticalContentAlignment="Center"
                                      Watermark="{DynamicResource SystemMsgColor.PresetNameWatermark}"/>
                             <StackPanel Grid.Column="4" x:Name="PresetAddPickerHost"
                                         Orientation="Horizontal" VerticalAlignment="Center"/>
@@ -202,7 +202,7 @@
                                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                                     <PathIcon Width="11" Height="11" VerticalAlignment="Center" Foreground="{DynamicResource ThemeTextIcon}"
                                               Data="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/>
-                                    <TextBlock Text="{DynamicResource SystemMsgColor.SavePresetButton}" FontSize="12" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{DynamicResource SystemMsgColor.SavePresetButton}" FontSize="13" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                             <Button Grid.Column="8" Click="OpenColorsModal_Click"
@@ -210,7 +210,7 @@
                                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                                     <PathIcon Width="11" Height="11" VerticalAlignment="Center" Foreground="{DynamicResource ThemeTextIcon}"
                                               Data="M12 3 L21 7 L21 17 L12 21 L3 17 L3 7 Z M12 3 L12 21 M3 7 L21 7 M3 17 L21 17"/>
-                                    <TextBlock Text="{DynamicResource SystemMsgColor.ExistingColorsButton}" FontSize="12" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{DynamicResource SystemMsgColor.ExistingColorsButton}" FontSize="13" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                             <Button Grid.Column="10" Click="StartL2_Click"
@@ -218,7 +218,7 @@
                                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                                     <PathIcon Width="11" Height="11" VerticalAlignment="Center"
                                               Data="M8 5v14l11-7z" Foreground="{DynamicResource ThemeTextIcon}"/>
-                                    <TextBlock Text="{DynamicResource SystemMsgColor.StartL2Button}" FontSize="12" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{DynamicResource SystemMsgColor.StartL2Button}" FontSize="13" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                         </Grid>
@@ -250,13 +250,13 @@
                 <!-- Column headers -->
                 <Grid ColumnDefinitions="52,8,22,6,76,6,26,12,*" Margin="12,0,0,0">
                     <TextBlock Grid.Column="0" Text="{DynamicResource SystemMsgColor.IdColumnTitle}"
-                               Foreground="{DynamicResource ThemeTextHint}" FontSize="10" FontWeight="Bold" LetterSpacing="1"/>
+                               Foreground="{DynamicResource ThemeTextHint}" FontSize="13" FontWeight="Bold" LetterSpacing="1"/>
                     <TextBlock Grid.Column="2" Text="{DynamicResource SystemMsgColor.ColorColumnTitle}"
-                               Foreground="{DynamicResource ThemeTextHint}" FontSize="10" FontWeight="Bold" LetterSpacing="1"/>
+                               Foreground="{DynamicResource ThemeTextHint}" FontSize="13" FontWeight="Bold" LetterSpacing="1"/>
                     <TextBlock Grid.Column="4" Text="{DynamicResource SystemMsgColor.HexColumnTitle}"
-                               Foreground="{DynamicResource ThemeTextHint}" FontSize="10" FontWeight="Bold" LetterSpacing="1"/>
+                               Foreground="{DynamicResource ThemeTextHint}" FontSize="13" FontWeight="Bold" LetterSpacing="1"/>
                     <TextBlock Grid.Column="8" Text="{DynamicResource SystemMsgColor.MessageColumnTitle}"
-                               Foreground="{DynamicResource ThemeTextHint}" FontSize="10" FontWeight="Bold" LetterSpacing="1"/>
+                               Foreground="{DynamicResource ThemeTextHint}" FontSize="13" FontWeight="Bold" LetterSpacing="1"/>
                 </Grid>
 
             </StackPanel>
@@ -270,7 +270,7 @@
             <StackPanel Spacing="4">
                 <StackPanel x:Name="MsgRowsPanel" Spacing="2"/>
                 <TextBlock x:Name="OverflowLabel" IsVisible="False"
-                           Text="" Foreground="{DynamicResource ThemeTextHint}" FontSize="12"
+                           Text="" Foreground="{DynamicResource ThemeTextHint}" FontSize="13"
                            HorizontalAlignment="Center" Margin="0,4,0,0"/>
             </StackPanel>
         </ScrollViewer>
@@ -310,7 +310,7 @@
                     <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
                         <StackPanel Grid.Column="0" Spacing="2">
                             <TextBlock Text="{DynamicResource SystemMsgColor.ColorsModalTitle}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource ThemeTextTitle}"/>
-                            <TextBlock x:Name="ModalSubtitle" FontSize="12" Foreground="{DynamicResource ThemeTextHint}"/>
+                            <TextBlock x:Name="ModalSubtitle" FontSize="13" Foreground="{DynamicResource ThemeTextHint}"/>
                         </StackPanel>
                         <Button Grid.Column="1" Click="CloseColorsModal_Click"
                                 Background="Transparent" BorderThickness="0"

@@ -49,7 +49,7 @@
             <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="4"/>
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="13"/>
         </Style>
         <Style Selector="TextBox.FormField /template/ Border#PART_BorderElement">
             <Setter Property="Background" Value="{DynamicResource ThemeSurfaceInput}"/>
@@ -64,7 +64,7 @@
 
         <!-- Quantidade + ações -->
         <Grid Grid.Row="0" ColumnDefinitions="Auto,10,80,10,Auto,*,Auto">
-            <TextBlock Text="{DynamicResource BrushVariants.CountLabel}" FontSize="12" VerticalAlignment="Center"
+            <TextBlock Text="{DynamicResource BrushVariants.CountLabel}" FontSize="13" VerticalAlignment="Center"
                        Foreground="{DynamicResource ThemeTextLabel}"/>
             <TextBox x:Name="CountBox" Grid.Column="2" Classes="FormField" Height="36" Padding="10,0"
                      VerticalContentAlignment="Center" ToolTip.Tip="{DynamicResource BrushVariants.CountTip}"/>
@@ -86,7 +86,7 @@
             </Button>
         </Grid>
 
-        <TextBlock x:Name="StatusText" Grid.Row="1" Margin="2,10,0,12" FontSize="12"
+        <TextBlock x:Name="StatusText" Grid.Row="1" Margin="2,10,0,12" FontSize="13"
                    Foreground="{DynamicResource ThemeTextHint}"/>
 
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">

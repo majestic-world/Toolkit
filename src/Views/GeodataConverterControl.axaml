@@ -126,7 +126,7 @@
                                     Spacing="14"
                                     VerticalAlignment="Center">
                             <TextBlock Text="{DynamicResource Geodata.SettingsTitle}"
-                                       FontSize="11"
+                                       FontSize="13"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource ThemeTextLabel}"
                                        LetterSpacing="1.5"
@@ -140,7 +140,7 @@
                             <!-- Input folder -->
                             <StackPanel Spacing="6">
                                 <TextBlock Text="{DynamicResource Geodata.InputDirLabel}"
-                                           FontSize="12"
+                                           FontSize="13"
                                            Foreground="{DynamicResource ThemeTextLabel}"
                                            FontWeight="Medium"/>
                                 <Grid ColumnDefinitions="*,12,Auto">
@@ -152,7 +152,7 @@
                                              Height="38"
                                              Padding="12,0"
                                              FontFamily="Consolas,Courier New,monospace"
-                                             FontSize="12"
+                                             FontSize="13"
                                              Watermark="{DynamicResource Geodata.InputDirWatermark}"/>
                                     <Button x:Name="SelectInputButton"
                                             Grid.Column="2"
@@ -173,7 +173,7 @@
                             <!-- Output folder -->
                             <StackPanel Spacing="6">
                                 <TextBlock Text="{DynamicResource Geodata.OutputDirLabel}"
-                                           FontSize="12"
+                                           FontSize="13"
                                            Foreground="{DynamicResource ThemeTextLabel}"
                                            FontWeight="Medium"/>
                                 <Grid ColumnDefinitions="*,12,Auto">
@@ -185,7 +185,7 @@
                                              Height="38"
                                              Padding="12,0"
                                              FontFamily="Consolas,Courier New,monospace"
-                                             FontSize="12"
+                                             FontSize="13"
                                              Watermark="{DynamicResource Geodata.OutputDirWatermark}"/>
                                     <Button x:Name="SelectOutputButton"
                                             Grid.Column="2"
@@ -206,7 +206,7 @@
                             <!-- Output format -->
                             <StackPanel Spacing="6">
                                 <TextBlock Text="{DynamicResource Geodata.FormatLabel}"
-                                           FontSize="12"
+                                           FontSize="13"
                                            Foreground="{DynamicResource ThemeTextLabel}"
                                            FontWeight="Medium"/>
                                 <ComboBox x:Name="FormatComboBox"
@@ -269,7 +269,7 @@
                                     Spacing="14"
                                     VerticalAlignment="Center">
                             <TextBlock Text="{DynamicResource Geodata.ProgressTitle}"
-                                       FontSize="11"
+                                       FontSize="13"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource ThemeTextLabel}"
                                        LetterSpacing="1.5"
@@ -284,12 +284,12 @@
                                 <TextBlock x:Name="ProgressStatus"
                                            Grid.Column="0"
                                            Text="{DynamicResource Geodata.WaitingStatus}"
-                                           FontSize="12"
+                                           FontSize="13"
                                            Foreground="{DynamicResource ThemeTextLabel}"/>
                                 <TextBlock x:Name="ProgressPercent"
                                            Grid.Column="1"
                                            Text="0%"
-                                           FontSize="12"
+                                           FontSize="13"
                                            Foreground="{DynamicResource ThemeTextLabel}"/>
                             </Grid>
                             <Border Height="6"
@@ -320,7 +320,7 @@
                                  CaretBrush="{DynamicResource ThemeAccent}"
                                  SelectionBrush="{DynamicResource ThemeSelection}"
                                  FontFamily="Consolas,Courier New,monospace"
-                                 FontSize="12"
+                                 FontSize="13"
                                  IsReadOnly="True"
                                  Watermark="{DynamicResource Geodata.LogWatermark}"/>
 

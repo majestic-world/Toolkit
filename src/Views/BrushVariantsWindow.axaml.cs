@@ -133,7 +133,7 @@ public partial class BrushVariantsWindow : Window
         });
         var label = new TextBlock
         {
-            FontSize = 12,
+            FontSize = 13,
             FontWeight = FontWeight.SemiBold,
             HorizontalAlignment = HorizontalAlignment.Center,
             [!TextElement.ForegroundProperty] = AppTheme.Brush("ThemeTextBody"),

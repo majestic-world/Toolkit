@@ -53,7 +53,7 @@
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
         <Style Selector="TextBlock.familyRange">
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="13"/>
             <Setter Property="Foreground" Value="{DynamicResource ThemeTextLabel}"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
@@ -129,7 +129,7 @@
                                     Spacing="14"
                                     VerticalAlignment="Center">
                             <TextBlock Text="{DynamicResource PawnData.PawnNameTitle}"
-                                       FontSize="11"
+                                       FontSize="13"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource ThemeTextLabel}"
                                        LetterSpacing="1.5"
@@ -160,7 +160,7 @@
 
                         <Grid ColumnDefinitions="*,Auto" Margin="20,0" Height="52">
                             <TextBlock Text="{DynamicResource PawnData.EntriesTitle}"
-                                       FontSize="11"
+                                       FontSize="13"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource ThemeTextLabel}"
                                        LetterSpacing="1.5"
@@ -236,7 +236,7 @@
 
                             <TextBlock Grid.Column="2"
                                        Text="{DynamicResource PawnData.OutputTitle}"
-                                       FontSize="11"
+                                       FontSize="13"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource ThemeTextLabel}"
                                        LetterSpacing="1.5"
@@ -256,7 +256,7 @@
                                 <StackPanel Orientation="Horizontal" Spacing="5">
                                     <PathIcon Data="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" Width="10" Height="10" Foreground="{DynamicResource ThemeSuccess}" VerticalAlignment="Center"/>
                                     <TextBlock Text="{DynamicResource Common.CopiedStatus}"
-                                               FontSize="11"
+                                               FontSize="13"
                                                FontWeight="Medium"
                                                Foreground="{DynamicResource ThemeSuccess}"
                                                VerticalAlignment="Center"/>
@@ -273,7 +273,7 @@
                                 <StackPanel Orientation="Horizontal" Spacing="7">
                                     <PathIcon Data="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" Foreground="{DynamicResource ThemeTextLabel}" Width="12" Height="12" VerticalAlignment="Center"/>
                                     <TextBlock Text="{DynamicResource Common.Copy}"
-                                               FontSize="12"
+                                               FontSize="13"
                                                FontWeight="Medium"
                                                VerticalAlignment="Center"/>
                                 </StackPanel>
@@ -295,7 +295,7 @@
                                  CaretBrush="{DynamicResource ThemeAccent}"
                                  SelectionBrush="{DynamicResource ThemeSelection}"
                                  FontFamily="Consolas,Courier New,monospace"
-                                 FontSize="12"
+                                 FontSize="13"
                                  IsReadOnly="True"
                                  Watermark="{DynamicResource PawnData.OutputWatermark}"/>
 

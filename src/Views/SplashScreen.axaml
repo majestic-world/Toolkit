@@ -48,7 +48,7 @@
             <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="4"/>
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="13"/>
         </Style>
         <Style Selector="TextBox.FormField /template/ Border#PART_BorderElement">
             <Setter Property="Background" Value="{DynamicResource ThemeSurfaceInput}"/>
@@ -58,24 +58,24 @@
             <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderHover}"/>
         </Style>
         <Style Selector="TextBlock.Section">
-            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontSize" Value="13"/>
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="LetterSpacing" Value="1.5"/>
             <Setter Property="Foreground" Value="{DynamicResource ThemeTextLabel}"/>
         </Style>
         <Style Selector="TextBlock.Field">
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="13"/>
             <Setter Property="Foreground" Value="{DynamicResource ThemeTextLabel}"/>
             <Setter Property="Margin" Value="0,0,0,5"/>
         </Style>
         <Style Selector="TextBlock.Hint">
-            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontSize" Value="13"/>
             <Setter Property="Foreground" Value="{DynamicResource ThemeTextHint}"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
         <Style Selector="CheckBox">
             <Setter Property="Foreground" Value="{DynamicResource ThemeTextBody}"/>
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="13"/>
         </Style>
     </UserControl.Styles>
 
@@ -207,7 +207,7 @@
                                             <Border x:Name="KeyColorSwatch" Width="22" Height="16" CornerRadius="3"
                                                     BorderBrush="{DynamicResource ThemeBorderStrong}" BorderThickness="1"/>
                                             <TextBlock x:Name="KeyColorText" FontFamily="Consolas,Courier New,monospace"
-                                                       FontSize="12" VerticalAlignment="Center"/>
+                                                       FontSize="13" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Button>
                                     <TextBlock Classes="Hint" Margin="0,4,0,0"
@@ -223,26 +223,26 @@
                                 <StackPanel Spacing="6">
                                     <Button x:Name="ReplaceButton" Theme="{StaticResource GhostButton}"
                                             HorizontalAlignment="Stretch" Height="32" Click="Replace_Click">
-                                        <TextBlock Text="{DynamicResource SplashScreen.ReplaceButton}" FontSize="12" FontWeight="Medium"/>
+                                        <TextBlock Text="{DynamicResource SplashScreen.ReplaceButton}" FontSize="13" FontWeight="Medium"/>
                                     </Button>
                                     <Button x:Name="ComposeButton" Theme="{StaticResource GhostButton}"
                                             HorizontalAlignment="Stretch" Height="32" Click="Compose_Click"
                                             ToolTip.Tip="{DynamicResource SplashScreen.ComposeTip}">
-                                        <TextBlock Text="{DynamicResource SplashScreen.ComposeButton}" FontSize="12" FontWeight="Medium"/>
+                                        <TextBlock Text="{DynamicResource SplashScreen.ComposeButton}" FontSize="13" FontWeight="Medium"/>
                                     </Button>
                                 </StackPanel>
 
                                 <StackPanel Spacing="4">
                                     <Grid ColumnDefinitions="*,Auto">
                                         <TextBlock Text="{DynamicResource SplashScreen.ToleranceLabel}" Classes="Field" Margin="0"/>
-                                        <TextBlock Grid.Column="1" FontSize="12" Foreground="{DynamicResource ThemeTextBody}"
+                                        <TextBlock Grid.Column="1" FontSize="13" Foreground="{DynamicResource ThemeTextBody}"
                                                    Text="{Binding #ToleranceSlider.Value, StringFormat={}{0:0}}"/>
                                     </Grid>
                                     <Slider x:Name="ToleranceSlider" Minimum="0" Maximum="128" Value="32"
                                             TickFrequency="1" IsSnapToTickEnabled="True"/>
                                     <Button x:Name="KeyOutButton" Theme="{StaticResource GhostButton}"
                                             HorizontalAlignment="Stretch" Height="32" Click="KeyOut_Click">
-                                        <TextBlock Text="{DynamicResource SplashScreen.KeyOutButton}" FontSize="12" FontWeight="Medium"/>
+                                        <TextBlock Text="{DynamicResource SplashScreen.KeyOutButton}" FontSize="13" FontWeight="Medium"/>
                                     </Button>
                                 </StackPanel>
                             </StackPanel>
@@ -253,15 +253,15 @@
                         <Border Grid.Row="1" Grid.ColumnSpan="2" Padding="16,10"
                                 BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
                             <Grid ColumnDefinitions="*,Auto,8,Auto,8,Auto">
-                                <TextBlock x:Name="InfoText" Grid.Column="0" Classes="Hint" FontSize="12"
+                                <TextBlock x:Name="InfoText" Grid.Column="0" Classes="Hint" FontSize="13"
                                            VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
                                 <Button x:Name="ExportButton" Grid.Column="1" Theme="{StaticResource GhostButton}"
                                         Height="34" Padding="14,0" Click="ExportPng_Click">
-                                    <TextBlock Text="{DynamicResource SplashScreen.ExportButton}" FontSize="12" FontWeight="Medium"/>
+                                    <TextBlock Text="{DynamicResource SplashScreen.ExportButton}" FontSize="13" FontWeight="Medium"/>
                                 </Button>
                                 <Button x:Name="SaveAsButton" Grid.Column="3" Theme="{StaticResource GhostButton}"
                                         Height="34" Padding="14,0" Click="SaveAs_Click">
-                                    <TextBlock Text="{DynamicResource SplashScreen.SaveAsButton}" FontSize="12" FontWeight="Medium"/>
+                                    <TextBlock Text="{DynamicResource SplashScreen.SaveAsButton}" FontSize="13" FontWeight="Medium"/>
                                 </Button>
                                 <Button x:Name="SaveButton" Grid.Column="5" Theme="{StaticResource SecondaryButton}"
                                         Height="34" Padding="20,0" Click="Save_Click">

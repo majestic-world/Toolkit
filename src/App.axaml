@@ -25,6 +25,8 @@
             </ResourceDictionary.MergedDictionaries>
             <!-- Raio único de botões e campos; os controles Fluent sem tema próprio usam este recurso. -->
             <CornerRadius x:Key="ControlCornerRadius">4</CornerRadius>
+            <!-- The app's smallest font size is 13; Fluent defaults tooltips to 12. -->
+            <x:Double x:Key="ToolTipContentThemeFontSize">13</x:Double>
             <ControlTheme x:Key="{x:Type ComboBoxItem}" TargetType="ComboBoxItem">
                 <Setter Property="Background" Value="Transparent"/>
                 <Setter Property="Foreground" Value="{DynamicResource ThemeTextBody}"/>

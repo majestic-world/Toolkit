@@ -263,14 +263,14 @@ public partial class SplashLibraryWindow : Window
         content.Children.Add(new TextBlock
         {
             Text = entry.FileName,
-            FontSize = 12,
+            FontSize = 13,
             FontWeight = FontWeight.SemiBold,
             TextTrimming = TextTrimming.CharacterEllipsis,
             [!TextElement.ForegroundProperty] = AppTheme.Brush("ThemeTextBody"),
         });
         var caption = new TextBlock
         {
-            FontSize = 11,
+            FontSize = 13,
             [!TextElement.ForegroundProperty] = AppTheme.Brush(pending ? "ThemeWarning" : "ThemeTextHint"),
         };
         if (pending)

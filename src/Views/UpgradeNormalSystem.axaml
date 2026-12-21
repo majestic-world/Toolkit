@@ -128,7 +128,7 @@
                                     Spacing="14"
                                     VerticalAlignment="Center">
                             <TextBlock Text="{DynamicResource UpgradeNormal.FileTitle}"
-                                       FontSize="11"
+                                       FontSize="13"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource ThemeTextLabel}"
                                        LetterSpacing="1.5"
@@ -146,7 +146,7 @@
                                      Height="38"
                                      Padding="12,0"
                                      FontFamily="Consolas,Courier New,monospace"
-                                     FontSize="12"
+                                     FontSize="13"
                                      Watermark="{DynamicResource UpgradeNormal.FileWatermark}"/>
                             <Button x:Name="SelecionarArquivoButton"
                                     Grid.Column="2"
@@ -210,7 +210,7 @@
 
                             <TextBlock Grid.Column="2"
                                        Text="{DynamicResource UpgradeNormal.ResultTitle}"
-                                       FontSize="11"
+                                       FontSize="13"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource ThemeTextLabel}"
                                        LetterSpacing="1.5"
@@ -230,7 +230,7 @@
                                 <StackPanel Orientation="Horizontal" Spacing="5">
                                     <PathIcon Data="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" Width="10" Height="10" Foreground="{DynamicResource ThemeSuccess}" VerticalAlignment="Center"/>
                                     <TextBlock Text="{DynamicResource Common.CopiedStatus}"
-                                               FontSize="11"
+                                               FontSize="13"
                                                FontWeight="Medium"
                                                Foreground="{DynamicResource ThemeSuccess}"
                                                VerticalAlignment="Center"/>
@@ -247,7 +247,7 @@
                                 <StackPanel Orientation="Horizontal" Spacing="7">
                                     <PathIcon Data="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" Foreground="{DynamicResource ThemeTextLabel}" Width="12" Height="12" VerticalAlignment="Center"/>
                                     <TextBlock Text="{DynamicResource Common.Copy}"
-                                               FontSize="12"
+                                               FontSize="13"
                                                FontWeight="Medium"
                                                VerticalAlignment="Center"/>
                                 </StackPanel>
@@ -269,7 +269,7 @@
                                  CaretBrush="{DynamicResource ThemeAccent}"
                                  SelectionBrush="{DynamicResource ThemeSelection}"
                                  FontFamily="Consolas,Courier New,monospace"
-                                 FontSize="12"
+                                 FontSize="13"
                                  IsReadOnly="True"
                                  Watermark="{DynamicResource UpgradeNormal.ResultWatermark}"/>
 

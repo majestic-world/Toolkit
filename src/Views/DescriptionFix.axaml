@@ -133,7 +133,7 @@
                                     Spacing="14"
                                     VerticalAlignment="Center">
                             <TextBlock Text="{DynamicResource DescriptionFix.InputFileTitle}"
-                                       FontSize="11"
+                                       FontSize="13"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource ThemeTextLabel}"
                                        LetterSpacing="1.5"
@@ -150,7 +150,7 @@
                                      VerticalContentAlignment="Center"
                                      Watermark="{DynamicResource DescriptionFix.EmptyFileWatermark}"
                                      FontFamily="Consolas,Courier New,monospace"
-                                     FontSize="12"/>
+                                     FontSize="13"/>
                             <Button x:Name="SelecionarArquivoButton"
                                     Grid.Column="2"
                                     Height="36"
@@ -213,7 +213,7 @@
                                     Spacing="14"
                                     VerticalAlignment="Center">
                             <TextBlock Text="{DynamicResource DescriptionFix.InfoTitle}"
-                                       FontSize="11"
+                                       FontSize="13"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource ThemeTextLabel}"
                                        LetterSpacing="1.5"

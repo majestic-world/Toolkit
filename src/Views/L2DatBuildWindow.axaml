@@ -49,20 +49,20 @@
             <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="4"/>
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="13"/>
         </Style>
         <Style Selector="TextBox.FormField /template/ Border#PART_BorderElement">
             <Setter Property="Background" Value="{DynamicResource ThemeSurfaceInput}"/>
             <Setter Property="CornerRadius" Value="4"/>
         </Style>
         <Style Selector="TextBlock.Label">
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="13"/>
             <Setter Property="FontWeight" Value="Medium"/>
             <Setter Property="Foreground" Value="{DynamicResource ThemeTextLabel}"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
         <Style Selector="TextBlock.SectionTitle">
-            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontSize" Value="13"/>
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="LetterSpacing" Value="1.5"/>
             <Setter Property="Foreground" Value="{DynamicResource ThemeTextLabel}"/>
@@ -71,7 +71,7 @@
 
     <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*" Margin="20,18,20,18">
 
-        <TextBlock Grid.Row="0" Text="{DynamicResource L2DatBuild.SourceHint}" FontSize="12" TextWrapping="Wrap"
+        <TextBlock Grid.Row="0" Text="{DynamicResource L2DatBuild.SourceHint}" FontSize="13" TextWrapping="Wrap"
                    Foreground="{DynamicResource ThemeTextHint}" Margin="0,0,0,14"/>
 
         <!-- Pastas e opções: rótulo à esquerda, campo e ações na mesma linha -->
@@ -86,7 +86,7 @@
                     Theme="{StaticResource GhostButton}" Click="SelectSource_Click">
                 <StackPanel Orientation="Horizontal" Spacing="7">
                     <PathIcon Data="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z" Foreground="{DynamicResource ThemeTextLabel}" Width="13" Height="13" VerticalAlignment="Center"/>
-                    <TextBlock Text="{DynamicResource Common.Browse}" FontSize="12" FontWeight="Medium" VerticalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource Common.Browse}" FontSize="13" FontWeight="Medium" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
             <Button x:Name="ClearSourceButton" Grid.Row="0" Grid.Column="6" Height="36" Padding="12,0"
@@ -106,14 +106,14 @@
                     Theme="{StaticResource GhostButton}" Click="SelectOutput_Click">
                 <StackPanel Orientation="Horizontal" Spacing="7">
                     <PathIcon Data="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z" Foreground="{DynamicResource ThemeTextLabel}" Width="13" Height="13" VerticalAlignment="Center"/>
-                    <TextBlock Text="{DynamicResource Common.Browse}" FontSize="12" FontWeight="Medium" VerticalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource Common.Browse}" FontSize="13" FontWeight="Medium" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
             <Button x:Name="ResetOutputButton" Grid.Row="2" Grid.Column="6" Height="36" Padding="12,0"
                     Theme="{StaticResource GhostButton}" Click="ResetOutput_Click">
                 <StackPanel Orientation="Horizontal" Spacing="7">
                     <PathIcon Data="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" Foreground="{DynamicResource ThemeTextLabel}" Width="13" Height="13" VerticalAlignment="Center"/>
-                    <TextBlock Text="{DynamicResource L2DatBuild.DefaultButton}" FontSize="12" FontWeight="Medium" VerticalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource L2DatBuild.DefaultButton}" FontSize="13" FontWeight="Medium" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
 
@@ -128,7 +128,7 @@
 
             <CheckBox x:Name="OnlyRequiredCheck" Grid.Row="6" Grid.Column="2" Grid.ColumnSpan="5"
                       VerticalAlignment="Center" Foreground="{DynamicResource ThemeTextButton}">
-                <TextBlock FontSize="12" TextWrapping="Wrap" Text="{DynamicResource L2DatBuild.OnlyRequiredLabel}"/>
+                <TextBlock FontSize="13" TextWrapping="Wrap" Text="{DynamicResource L2DatBuild.OnlyRequiredLabel}"/>
             </CheckBox>
         </Grid>
 
@@ -152,14 +152,14 @@
                              VerticalAlignment="Center"
                              Foreground="{DynamicResource ThemeSuccessAccent}"
                              Background="{DynamicResource ThemeSurfaceInput}"/>
-                <TextBlock x:Name="ProgressCountText" Grid.Column="2" FontSize="11" VerticalAlignment="Center"
+                <TextBlock x:Name="ProgressCountText" Grid.Column="2" FontSize="13" VerticalAlignment="Center"
                            Foreground="{DynamicResource ThemeTextHint}"/>
             </Grid>
-            <TextBlock x:Name="CurrentFileText" FontSize="11" FontFamily="Consolas,Courier New,monospace"
+            <TextBlock x:Name="CurrentFileText" FontSize="13" FontFamily="Consolas,Courier New,monospace"
                        Foreground="{DynamicResource ThemeTextHint}" TextTrimming="CharacterEllipsis"/>
         </StackPanel>
 
-        <TextBlock x:Name="StatusText" Grid.Row="4" Margin="0,10,0,0" FontSize="12" TextWrapping="Wrap"
+        <TextBlock x:Name="StatusText" Grid.Row="4" Margin="0,10,0,0" FontSize="13" TextWrapping="Wrap"
                    TextAlignment="Center" IsVisible="False"/>
 
         <!-- Resultado por arquivo -->
@@ -169,7 +169,7 @@
                 <TextBlock Grid.Row="0" Text="{DynamicResource L2DatBuild.FilesTitle}" Classes="SectionTitle" Margin="16,12,16,10"/>
                 <Border Grid.Row="1" Height="1" Background="{DynamicResource ThemeBorder}"/>
                 <TextBlock x:Name="FilesEmptyText" Grid.Row="2" Text="{DynamicResource L2DatBuild.FilesEmptyHint}"
-                           FontSize="12" TextWrapping="Wrap" Margin="16,14"
+                           FontSize="13" TextWrapping="Wrap" Margin="16,14"
                            Foreground="{DynamicResource ThemeTextHint}"/>
                 <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel x:Name="FilesPanel" Margin="16,8,16,10" Spacing="2"/>

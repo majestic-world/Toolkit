@@ -167,7 +167,7 @@
                                     Spacing="14"
                                     VerticalAlignment="Center">
                             <TextBlock Text="{DynamicResource SearchIcon.SearchTitle}"
-                                       FontSize="11"
+                                       FontSize="13"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource ThemeTextLabel}"
                                        LetterSpacing="1.5"
@@ -180,7 +180,7 @@
 
                             <StackPanel Spacing="6">
                                 <TextBlock Text="{DynamicResource SearchIcon.ItemIdLabel}"
-                                           FontSize="12"
+                                           FontSize="13"
                                            Foreground="{DynamicResource ThemeTextLabel}"
                                            FontWeight="Medium"/>
                                 <TextBox x:Name="ItemId"
@@ -189,13 +189,13 @@
                                          Padding="12,0"
                                          VerticalContentAlignment="Center"
                                          FontFamily="Consolas,Courier New,monospace"
-                                         FontSize="12"
+                                         FontSize="13"
                                          Watermark="{DynamicResource SearchIcon.ItemIdWatermark}"/>
                             </StackPanel>
 
                             <StackPanel Spacing="6">
                                 <TextBlock Text="{DynamicResource SearchIcon.ItemTypeLabel}"
-                                           FontSize="12"
+                                           FontSize="13"
                                            Foreground="{DynamicResource ThemeTextLabel}"
                                            FontWeight="Medium"/>
                                 <ComboBox x:Name="ItemType" SelectedIndex="0">
@@ -255,7 +255,7 @@
                             <TextBlock Grid.Column="2"
                                        x:Name="StatusBox"
                                        Text="{DynamicResource SearchIcon.ResultTitle}"
-                                       FontSize="11"
+                                       FontSize="13"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource ThemeTextLabel}"
                                        LetterSpacing="1.5"
@@ -273,7 +273,7 @@
                                 <StackPanel Orientation="Horizontal" Spacing="5">
                                     <PathIcon Data="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" Width="10" Height="10" Foreground="{DynamicResource ThemeSuccess}" VerticalAlignment="Center"/>
                                     <TextBlock Text="{DynamicResource Common.CopiedStatus}"
-                                               FontSize="11"
+                                               FontSize="13"
                                                FontWeight="Medium"
                                                Foreground="{DynamicResource ThemeSuccess}"
                                                VerticalAlignment="Center"/>
@@ -288,7 +288,7 @@
                             <!-- Nome -->
                             <StackPanel Spacing="6">
                                 <TextBlock Text="{DynamicResource SearchIcon.NameLabel}"
-                                           FontSize="12"
+                                           FontSize="13"
                                            Foreground="{DynamicResource ThemeTextLabel}"
                                            FontWeight="Medium"/>
                                 <Grid ColumnDefinitions="*,8,Auto">
@@ -300,7 +300,7 @@
                                              Padding="12,0"
                                              VerticalContentAlignment="Center"
                                              FontFamily="Consolas,Courier New,monospace"
-                                             FontSize="12"
+                                             FontSize="13"
                                              Watermark="—"/>
                                     <Button Grid.Column="2"
                                             x:Name="CopyNameButton"
@@ -316,7 +316,7 @@
                             <!-- Icon -->
                             <StackPanel Spacing="6">
                                 <TextBlock Text="{DynamicResource SearchIcon.IconLabel}"
-                                           FontSize="12"
+                                           FontSize="13"
                                            Foreground="{DynamicResource ThemeTextLabel}"
                                            FontWeight="Medium"/>
                                 <Grid ColumnDefinitions="*,8,Auto">
@@ -328,7 +328,7 @@
                                              Padding="12,0"
                                              VerticalContentAlignment="Center"
                                              FontFamily="Consolas,Courier New,monospace"
-                                             FontSize="12"
+                                             FontSize="13"
                                              Watermark="—"/>
                                     <Button Grid.Column="2"
                                             x:Name="CopyIconButton"
@@ -344,7 +344,7 @@
                             <!-- Icon Panel -->
                             <StackPanel Spacing="6">
                                 <TextBlock Text="{DynamicResource SearchIcon.IconPanelLabel}"
-                                           FontSize="12"
+                                           FontSize="13"
                                            Foreground="{DynamicResource ThemeTextLabel}"
                                            FontWeight="Medium"/>
                                 <Grid ColumnDefinitions="*,8,Auto">
@@ -356,7 +356,7 @@
                                              Padding="12,0"
                                              VerticalContentAlignment="Center"
                                              FontFamily="Consolas,Courier New,monospace"
-                                             FontSize="12"
+                                             FontSize="13"
                                              Watermark="—"/>
                                     <Button Grid.Column="2"
                                             x:Name="CopyIconPanelButton"

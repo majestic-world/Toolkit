@@ -239,7 +239,7 @@ public partial class L2DatBuildWindow : Window
         var name = new TextBlock
         {
             Text = fileName,
-            FontSize = 12,
+            FontSize = 13,
             FontFamily = new FontFamily("Consolas,Courier New,monospace"),
             [!TextBlock.ForegroundProperty] = AppTheme.Brush("ThemeTextBody")
         };
@@ -247,7 +247,7 @@ public partial class L2DatBuildWindow : Window
         var info = new TextBlock
         {
             Text = detail,
-            FontSize = 12,
+            FontSize = 13,
             TextWrapping = isError ? TextWrapping.Wrap : TextWrapping.NoWrap,
             HorizontalAlignment = isError ? HorizontalAlignment.Left : HorizontalAlignment.Right,
             [!TextBlock.ForegroundProperty] = isError ? statusBrush : AppTheme.Brush("ThemeTextHint")

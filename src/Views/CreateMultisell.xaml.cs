@@ -69,7 +69,7 @@ public partial class CreateMultisell : UserControl
         {
             Text = $"{id}-{count}",
             FontFamily = new FontFamily("Consolas,Courier New,monospace"),
-            FontSize = 12,
+            FontSize = 13,
             [!TextElement.ForegroundProperty] = AppTheme.Brush("ThemeTextButton"),
             VerticalAlignment = VerticalAlignment.Center
         };
@@ -78,7 +78,7 @@ public partial class CreateMultisell : UserControl
         {
             Text = "\uE711",
             FontFamily = new FontFamily("Segoe MDL2 Assets"),
-            FontSize = 10,
+            FontSize = 13,
             [!TextElement.ForegroundProperty] = AppTheme.Brush("ThemeTextSection"),
             VerticalAlignment = VerticalAlignment.Center,
             Margin = new Avalonia.Thickness(4, 0, 0, 0)

@@ -9,7 +9,7 @@
 # ── App ──
 # Nome do produto.
 L2 Toolkit
-L2 Toolkit (Fafurion) By Mk
+Toolkit (Fafurion) By Mk
 
 # ── Brush ──
 

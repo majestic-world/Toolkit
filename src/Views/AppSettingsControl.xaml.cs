@@ -200,7 +200,7 @@ public partial class AppSettingsControl : UserControl
             {
                 Text = file,
                 FontFamily = new FontFamily("Consolas,Courier New,monospace"),
-                FontSize = 11,
+                FontSize = 13,
                 [!TextElement.ForegroundProperty] = AppTheme.Brush(color),
                 VerticalAlignment = VerticalAlignment.Center
             };

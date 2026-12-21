@@ -44,7 +44,7 @@
             <Setter Property="BorderThickness" Value="0,0,0,2"/>
             <Setter Property="Padding" Value="14,0"/>
             <Setter Property="Height" Value="44"/>
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="13"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -188,7 +188,7 @@
                                     Spacing="14"
                                     VerticalAlignment="Center">
                             <TextBlock Text="{DynamicResource CreateMultisell.InputTitle}"
-                                       FontSize="11"
+                                       FontSize="13"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource ThemeTextLabel}"
                                        LetterSpacing="1.5"
@@ -202,7 +202,7 @@
 
                             <StackPanel Grid.Column="0" Spacing="6">
                                 <TextBlock Text="{DynamicResource CreateMultisell.ProductionIdsLabel}"
-                                           FontSize="12"
+                                           FontSize="13"
                                            Foreground="{DynamicResource ThemeTextLabel}"
                                            FontWeight="Medium"/>
                                 <TextBox x:Name="ProductionId"
@@ -211,13 +211,13 @@
                                          Padding="12,0"
                                          VerticalContentAlignment="Center"
                                          FontFamily="Consolas,Courier New,monospace"
-                                         FontSize="12"
+                                         FontSize="13"
                                          Watermark="{DynamicResource CreateMultisell.ProductionIdsWatermark}"/>
                             </StackPanel>
 
                             <StackPanel Grid.Column="2" Spacing="6">
                                 <TextBlock Text="{DynamicResource CreateMultisell.IngredientsLabel}"
-                                           FontSize="12"
+                                           FontSize="13"
                                            Foreground="{DynamicResource ThemeTextLabel}"
                                            FontWeight="Medium"/>
                                 <Grid ColumnDefinitions="*,10,Auto">
@@ -228,7 +228,7 @@
                                              Padding="12,0"
                                              VerticalContentAlignment="Center"
                                              FontFamily="Consolas,Courier New,monospace"
-                                             FontSize="12"
+                                             FontSize="13"
                                              Watermark="{DynamicResource CreateMultisell.IngredientWatermark}"/>
                                     <Button x:Name="AddIngredientBtn"
                                             Grid.Column="2"
@@ -293,7 +293,7 @@
                         <Grid Grid.Row="0" ColumnDefinitions="Auto,18,*,Auto,Auto" Margin="20,0,16,0">
                             <TextBlock Grid.Column="0"
                                        Text="{DynamicResource CreateMultisell.ResultTitle}"
-                                       FontSize="11"
+                                       FontSize="13"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource ThemeTextLabel}"
                                        LetterSpacing="1.5"
@@ -319,7 +319,7 @@
                                 <StackPanel Orientation="Horizontal" Spacing="4">
                                     <PathIcon Data="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" Width="10" Height="10" Foreground="{DynamicResource ThemeSuccess}" VerticalAlignment="Center"/>
                                     <TextBlock Text="{DynamicResource Common.CopiedStatus}"
-                                               FontSize="10"
+                                               FontSize="13"
                                                Foreground="{DynamicResource ThemeSuccess}"
                                                VerticalAlignment="Center"/>
                                 </StackPanel>
@@ -335,7 +335,7 @@
                                 <StackPanel Orientation="Horizontal" Spacing="6">
                                     <PathIcon Data="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" Foreground="{DynamicResource ThemeTextLabel}" Width="12" Height="12" VerticalAlignment="Center"/>
                                     <TextBlock Text="{DynamicResource Common.Copy}"
-                                               FontSize="12"
+                                               FontSize="13"
                                                FontWeight="Medium"
                                                VerticalAlignment="Center"/>
                                 </StackPanel>
@@ -357,7 +357,7 @@
                                      CaretBrush="{DynamicResource ThemeAccent}"
                                      SelectionBrush="{DynamicResource ThemeSelection}"
                                      FontFamily="Consolas,Courier New,monospace"
-                                     FontSize="12"
+                                     FontSize="13"
                                      IsReadOnly="True"
                                      Watermark="{DynamicResource CreateMultisell.XmlWatermark}"/>
                             <TextBox x:Name="BoxLog"
@@ -372,7 +372,7 @@
                                      CaretBrush="{DynamicResource ThemeAccent}"
                                      SelectionBrush="{DynamicResource ThemeSelection}"
                                      FontFamily="Consolas,Courier New,monospace"
-                                     FontSize="12"
+                                     FontSize="13"
                                      IsReadOnly="True"
                                      Watermark="{DynamicResource CreateMultisell.LogsWatermark}"/>
                         </Panel>

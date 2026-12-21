@@ -128,7 +128,7 @@
                                     Spacing="14"
                                     VerticalAlignment="Center">
                             <TextBlock Text="{DynamicResource LogParse.SettingsTitle}"
-                                       FontSize="11"
+                                       FontSize="13"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource ThemeTextLabel}"
                                        LetterSpacing="1.5"
@@ -142,7 +142,7 @@
                             <!-- Arquivo de log -->
                             <StackPanel Spacing="6">
                                 <TextBlock Text="{DynamicResource LogParse.LogFileLabel}"
-                                           FontSize="12"
+                                           FontSize="13"
                                            Foreground="{DynamicResource ThemeTextLabel}"
                                            FontWeight="Medium"/>
                                 <Grid ColumnDefinitions="*,12,Auto">
@@ -154,7 +154,7 @@
                                              Height="38"
                                              Padding="12,0"
                                              FontFamily="Consolas,Courier New,monospace"
-                                             FontSize="12"
+                                             FontSize="13"
                                              Watermark="{DynamicResource LogParse.LogFileWatermark}"/>
                                     <Button x:Name="SelecionarLogButton"
                                             Grid.Column="2"
@@ -175,7 +175,7 @@
                             <!-- Pasta de saída -->
                             <StackPanel Spacing="6">
                                 <TextBlock Text="{DynamicResource LogParse.OutputDirLabel}"
-                                           FontSize="12"
+                                           FontSize="13"
                                            Foreground="{DynamicResource ThemeTextLabel}"
                                            FontWeight="Medium"/>
                                 <Grid ColumnDefinitions="*,12,Auto">
@@ -187,7 +187,7 @@
                                              Height="38"
                                              Padding="12,0"
                                              FontFamily="Consolas,Courier New,monospace"
-                                             FontSize="12"
+                                             FontSize="13"
                                              Watermark="{DynamicResource LogParse.OutputDirWatermark}"/>
                                     <Button x:Name="SelecionarOutputButton"
                                             Grid.Column="2"
@@ -208,7 +208,7 @@
                             <!-- Key de pesquisa -->
                             <StackPanel Spacing="6">
                                 <TextBlock Text="{DynamicResource LogParse.SearchKeyLabel}"
-                                           FontSize="12"
+                                           FontSize="13"
                                            Foreground="{DynamicResource ThemeTextLabel}"
                                            FontWeight="Medium"/>
                                 <TextBox x:Name="PlayerName"
@@ -217,14 +217,14 @@
                                          Padding="12,0"
                                          VerticalContentAlignment="Center"
                                          FontFamily="Consolas,Courier New,monospace"
-                                         FontSize="12"
+                                         FontSize="13"
                                          Watermark="{DynamicResource LogParse.SearchKeyWatermark}"/>
                             </StackPanel>
 
                             <!-- Evento (opcional) -->
                             <StackPanel Spacing="6">
                                 <TextBlock Text="{DynamicResource LogParse.EventLabel}"
-                                           FontSize="12"
+                                           FontSize="13"
                                            Foreground="{DynamicResource ThemeTextLabel}"
                                            FontWeight="Medium"/>
                                 <TextBox x:Name="SearchEvent"
@@ -233,7 +233,7 @@
                                          Padding="12,0"
                                          VerticalContentAlignment="Center"
                                          FontFamily="Consolas,Courier New,monospace"
-                                         FontSize="12"
+                                         FontSize="13"
                                          Watermark="{DynamicResource LogParse.EventWatermark}"/>
                             </StackPanel>
 
@@ -287,7 +287,7 @@
                                     Spacing="14"
                                     VerticalAlignment="Center">
                             <TextBlock Text="{DynamicResource LogParse.LogsTitle}"
-                                       FontSize="11"
+                                       FontSize="13"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource ThemeTextLabel}"
                                        LetterSpacing="1.5"
@@ -308,7 +308,7 @@
                                  CaretBrush="{DynamicResource ThemeAccent}"
                                  SelectionBrush="{DynamicResource ThemeSelection}"
                                  FontFamily="Consolas,Courier New,monospace"
-                                 FontSize="12"
+                                 FontSize="13"
                                  IsReadOnly="True"
                                  Watermark="{DynamicResource LogParse.LogWatermark}"/>
 
