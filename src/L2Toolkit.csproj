@@ -9,7 +9,7 @@
     <Product>Lineage Toolkit</Product>
     <Description>Lineage Toolkit</Description>
     <Copyright>Copyright © 2025 Majestic World Studio</Copyright>
-    <!-- Versão única do app: APP_VERSION em .env na raiz (lida aqui, em scripts/build.ps1 e repassada ao Setup.iss). -->
+    <!-- Versão única do app: APP_VERSION em .env na raiz (lida aqui, em scripts/app-version.mjs e repassada ao Setup.iss). -->
     <AppEnvFile>$(RepoRoot).env</AppEnvFile>
     <AppVersion Condition="Exists('$(AppEnvFile)')">$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(AppEnvFile)')), '(?m)(?&lt;=^APP_VERSION=)[0-9.]+').Value)</AppVersion>
     <Version>$(AppVersion)</Version>

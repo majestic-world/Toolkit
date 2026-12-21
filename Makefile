@@ -1,30 +1,30 @@
 .DEFAULT_GOAL := build
 CONFIGURATION ?= Release
-POWERSHELL ?= pwsh
-BUILD_SCRIPT := scripts/build.ps1
-RUN_BUILD = $(POWERSHELL) -NoProfile -ExecutionPolicy Bypass -File "$(BUILD_SCRIPT)" -Configuration "$(CONFIGURATION)"
+NODE ?= node
+BUILD_SCRIPT := scripts/build.mjs
+RUN_BUILD = $(NODE) "$(BUILD_SCRIPT)" --configuration "$(CONFIGURATION)"
 
 .PHONY: build macos linux dist run deploy deploy-preview
 
 # Windows (win-x64, Native AOT)
 build:
-	$(RUN_BUILD) -Platform windows
+	$(RUN_BUILD) --platform windows
 
 # macOS (osx-<host arch>, Native AOT + signed .app bundle); run on a Mac
 macos:
-	$(RUN_BUILD) -Platform macos
+	$(RUN_BUILD) --platform macos
 
 # Linux (linux-<host arch>, Native AOT); run on Linux
 linux:
-	$(RUN_BUILD) -Platform linux
+	$(RUN_BUILD) --platform linux
 
 # Windows build + Inno Setup installer
 dist:
-	$(RUN_BUILD) -Platform windows -Installer
+	$(RUN_BUILD) --platform windows --installer
 
 # make dist + GitHub Release (Latest) read by the app's self-update; deploy-preview builds without publishing
 deploy deploy-preview:
-	@$(POWERSHELL) -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/deploy.ps1 -Make "$(MAKE)" $(if $(filter deploy-preview,$@),-DryRun)
+	@$(NODE) scripts/deploy.mjs --make "$(MAKE)" $(if $(filter deploy-preview,$@),--dry-run)
 
 # Development run (Debug, build/Debug/)
 run:

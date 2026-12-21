@@ -3,7 +3,7 @@
 ; Non-commercial use only
 
 #define MyAppName "L2 Toolkit"
-; MyAppVersion vem de APP_VERSION em .env: scripts/build.ps1 (make dist) passa /DMyAppVersion=<versão>.
+; MyAppVersion vem de APP_VERSION em .env: scripts/build.mjs (make dist) passa /DMyAppVersion=<versão>.
 #ifndef MyAppVersion
   #error MyAppVersion não definido. Gere o instalador com "make dist".
 #endif

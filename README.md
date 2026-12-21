@@ -44,7 +44,7 @@ dotnet run --project src
 
 Os binários de desenvolvimento ficam em `build/Debug/`.
 
-Para publicar, instale também PowerShell 7, GNU Make (para os alvos `make`) e as [ferramentas do Native AOT](https://learn.microsoft.com/pt-br/dotnet/core/deploying/native-aot/) do sistema de destino. O Native AOT não compila entre sistemas operacionais.
+Para publicar, instale também Node.js 20 ou mais recente, GNU Make (para os alvos `make`) e as [ferramentas do Native AOT](https://learn.microsoft.com/pt-br/dotnet/core/deploying/native-aot/) do sistema de destino. O Native AOT não compila entre sistemas operacionais.
 
 ```sh
 make build   # Windows
@@ -52,10 +52,10 @@ make macos   # macOS: gera o L2 Toolkit.app com assinatura ad hoc
 make linux   # Linux
 ```
 
-A publicação padrão fica em `build/Release/<rid>/publish/` e os logs em `build/logs/<rid>/`. O build usa a arquitetura do sistema por padrão; para escolher outra, chame `scripts/build.ps1` com `-Architecture x64` ou `-Architecture arm64`.
+A publicação padrão fica em `build/Release/<rid>/publish/` e os logs em `build/logs/<rid>/`. O build usa a arquitetura do sistema por padrão; para escolher outra, rode `node scripts/build.mjs --architecture x64` ou `--architecture arm64`.
 
 - **Instalador do Windows (x64):** com Inno Setup 6, rode `make dist`. O arquivo fica em `Setup/L2 Toolkit Installer.exe`.
-- **Imagem de disco do macOS:** instale `create-dmg` (`brew install create-dmg`) e rode `pwsh -File scripts/build.ps1 -Platform macos -Installer`. O `L2 Toolkit.dmg` fica na pasta de publicação.
+- **Imagem de disco do macOS:** instale `create-dmg` (`brew install create-dmg`) e rode `node scripts/build.mjs --platform macos --installer`. O `L2 Toolkit.dmg` fica na pasta de publicação.
 
 Para lançar uma versão, atualize `APP_VERSION` no `.env` (acima da release mais recente), faça commit na `main` e envie ao `origin`. Depois, com o [GitHub CLI](https://cli.github.com/) autenticado (`gh auth login`) e permissão de escrita no repositório:
 
