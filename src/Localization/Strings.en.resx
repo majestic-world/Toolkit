@@ -1204,10 +1204,10 @@
     <value>Configure the app's paths and preferences</value>
   </data>
   <data name="Settings.ThemeDarkItem" xml:space="preserve">
-    <value>Dark (default)</value>
+    <value>Dark</value>
   </data>
   <data name="Settings.ThemeGrafiteItem" xml:space="preserve">
-    <value>Graphite</value>
+    <value>Graphite (default)</value>
   </data>
   <data name="Settings.ThemeLabel" xml:space="preserve">
     <value>Theme</value>

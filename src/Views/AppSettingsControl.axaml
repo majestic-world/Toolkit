@@ -134,9 +134,9 @@
                                           Grid.Column="2"
                                           HorizontalAlignment="Stretch"
                                           SelectionChanged="ThemeComboBox_OnSelectionChanged">
+                                    <ComboBoxItem Tag="grafite" Content="{DynamicResource Settings.ThemeGrafiteItem}"/>
                                     <ComboBoxItem Tag="dark" Content="{DynamicResource Settings.ThemeDarkItem}"/>
                                     <ComboBoxItem Tag="light" Content="{DynamicResource Settings.ThemeLightItem}"/>
-                                    <ComboBoxItem Tag="grafite" Content="{DynamicResource Settings.ThemeGrafiteItem}"/>
                                 </ComboBox>
                             </Grid>
                             <Grid>

@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:utilities="using:L2Toolkit.Utilities">
   <!-- App palette per theme. Views use {DynamicResource Theme*}; code uses AppTheme.Brush("Theme*").
-       Dark is the default; Light and Grafite mirror every role. New colors go here, in all three themes. -->
+       Grafite is the default; Dark and Light mirror every role. New colors go here, in all three themes. -->
   <ResourceDictionary.ThemeDictionaries>
     <ResourceDictionary x:Key="Dark">
       <SolidColorBrush x:Key="ThemeSurfacePage" Color="#333333"/>

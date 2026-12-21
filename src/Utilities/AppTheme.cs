@@ -7,12 +7,14 @@ using L2Toolkit.Settings;
 namespace L2Toolkit.Utilities;
 
 /// <summary>
-/// App color theme: Dark (default), Light or Grafite; the choice persists in the settings file.
+/// App color theme: Grafite (default), Dark or Light; the choice persists in the settings file.
 /// Colors live in Themes/Colors.axaml as Theme* brushes for every variant.
 /// </summary>
 public static class AppTheme
 {
     private const string SettingKey = "app_theme";
+    // Records that Grafite became the default; until it is set, the next start switches the saved theme to Grafite once.
+    private const string DefaultMarkerKey = "app_theme_default";
     private const string DarkId = "dark";
     private const string LightId = "light";
     private const string GrafiteId = "grafite";
@@ -20,9 +22,22 @@ public static class AppTheme
     /// <summary>Graphite palette of the Phoenix apps; Fluent controls fall back to their Dark resources.</summary>
     public static readonly ThemeVariant Grafite = new("Grafite", ThemeVariant.Dark);
 
-    public static ThemeVariant Saved => FromId(AppDatabase.GetInstance().GetValue(SettingKey, DarkId));
+    public static ThemeVariant Saved => FromId(AppDatabase.GetInstance().GetValue(SettingKey, GrafiteId));
 
-    public static void ApplySaved() => Application.Current!.RequestedThemeVariant = Saved;
+    /// <summary>
+    /// Applies the saved theme. The first start of a version with Grafite as the default moves every profile
+    /// to Grafite once (including ones that had saved Dark or Light); later choices are kept.
+    /// </summary>
+    public static void ApplySaved()
+    {
+        var db = AppDatabase.GetInstance();
+        if (db.GetValue(DefaultMarkerKey) != GrafiteId)
+        {
+            db.UpdateValue(SettingKey, GrafiteId);
+            db.UpdateValue(DefaultMarkerKey, GrafiteId);
+        }
+        Application.Current!.RequestedThemeVariant = Saved;
+    }
 
     public static void Set(ThemeVariant variant)
     {
@@ -34,12 +49,12 @@ public static class AppTheme
     public static string Id(ThemeVariant variant) =>
         variant == ThemeVariant.Light ? LightId : variant == Grafite ? GrafiteId : DarkId;
 
-    /// <summary>Variant for a saved id; a missing or unknown id is Dark.</summary>
+    /// <summary>Variant for a saved id; a missing or unknown id is Grafite.</summary>
     public static ThemeVariant FromId(string? id) => id switch
     {
+        DarkId => ThemeVariant.Dark,
         LightId => ThemeVariant.Light,
-        GrafiteId => Grafite,
-        _ => ThemeVariant.Dark
+        _ => Grafite
     };
 
     /// <summary>

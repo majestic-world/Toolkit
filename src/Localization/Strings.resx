@@ -1237,10 +1237,10 @@
     <value>Configure os caminhos e preferências do aplicativo</value>
   </data>
   <data name="Settings.ThemeDarkItem" xml:space="preserve">
-    <value>Escuro (padrão)</value>
+    <value>Escuro</value>
   </data>
   <data name="Settings.ThemeGrafiteItem" xml:space="preserve">
-    <value>Grafite</value>
+    <value>Grafite (padrão)</value>
   </data>
   <data name="Settings.ThemeLabel" xml:space="preserve">
     <value>Tema</value>
