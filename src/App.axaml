@@ -8,7 +8,7 @@
         <FluentTheme>
             <!-- No Light, o destaque do Fluent (checkbox, foco, seleção) segue o cinza do app em vez do azul do sistema. -->
             <FluentTheme.Palettes>
-                <ColorPaletteResources x:Key="Light" Accent="#FF3D3D3D"/>
+                <ColorPaletteResources x:Key="Light" Accent="#FF1A1D23"/>
             </FluentTheme.Palettes>
         </FluentTheme>
         <!-- O template Fluent fixa Opacity="0.5" no watermark (não sobrescrevível por estilo);

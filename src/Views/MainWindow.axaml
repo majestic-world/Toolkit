@@ -31,6 +31,8 @@
                     <ControlTemplate>
                         <Border x:Name="PART_Border"
                                 Background="{TemplateBinding Background}"
+                                BorderBrush="Transparent"
+                                BorderThickness="1"
                                 CornerRadius="4">
                             <Panel>
                                 <Border x:Name="activeIndicator"
@@ -64,6 +66,7 @@
                 </Style>
                 <Style Selector="^.active /template/ Border#PART_Border">
                     <Setter Property="Background" Value="{DynamicResource ThemeSidebarSelected}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource ThemeSidebarSelectedBorder}"/>
                 </Style>
                 <Style Selector="^.active /template/ Border#activeIndicator">
                     <Setter Property="Opacity" Value="1"/>
@@ -114,45 +117,51 @@
 
         <!-- ═══ TITLEBAR CUSTOMIZADA ═══ -->
         <Border Grid.Row="0"
-                Background="{DynamicResource ThemeSurfaceChrome}"
-                BorderBrush="{DynamicResource ThemeBorderChrome}"
-                BorderThickness="0,0,0,1"
+                Background="Transparent"
                 PointerPressed="TitleBar_OnPointerPressed"
                 DoubleTapped="TitleBar_OnDoubleTapped"
                 ZIndex="10">
-            <Grid ColumnDefinitions="Auto,*,Auto">
+            <Grid ColumnDefinitions="240,*,Auto">
 
-                <!-- Esquerda: ícone + nome do app -->
-                <StackPanel Grid.Column="0"
-                            Orientation="Horizontal"
-                            VerticalAlignment="Center"
-                            Margin="14,0,0,0"
-                            IsHitTestVisible="False">
-                    <!-- Wrench / toolkit icon -->
-                    <PathIcon Data="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"
-                               Width="14" Height="14"
-                               Foreground="{DynamicResource ThemeAccent}"
-                               VerticalAlignment="Center"
-                               Margin="0,0,8,0"/>
-                    <TextBlock Text="L2 Toolkit (Fafurion) By Mk"
-                               Foreground="{DynamicResource ThemeTextTitle}"
-                               FontSize="12"
-                               FontWeight="SemiBold"
-                               VerticalAlignment="Center"
-                               Margin="0,0,8,0"/>
-                    <Border Background="{DynamicResource ThemeSurfaceHover}"
-                            CornerRadius="3"
-                            Padding="5,1"
-                            VerticalAlignment="Center">
-                        <TextBlock x:Name="AppVersionText"
-                                   Foreground="{DynamicResource ThemeTextBadge}"
-                                   FontSize="11"
-                                   FontWeight="Medium"/>
-                    </Border>
-                </StackPanel>
+                <!-- Fundo da área da página: chrome com a linha inferior; a marca à esquerda continua a sidebar. -->
+                <Border Grid.Column="1" Grid.ColumnSpan="2"
+                        Background="{DynamicResource ThemeSurfaceChrome}"
+                        BorderBrush="{DynamicResource ThemeBorderChrome}"
+                        BorderThickness="0,0,0,1"/>
 
-                <!-- Centro: área de drag -->
-                <Border Grid.Column="1" Background="Transparent"/>
+                <!-- Esquerda: ícone + nome do app, sobre o fundo da sidebar -->
+                <Border Grid.Column="0"
+                        Background="{DynamicResource ThemeSidebarBackground}"
+                        BorderBrush="{DynamicResource ThemeSidebarBorder}"
+                        BorderThickness="0,0,1,0"
+                        ClipToBounds="True">
+                    <StackPanel Orientation="Horizontal"
+                                VerticalAlignment="Center"
+                                Margin="14,0,0,0"
+                                IsHitTestVisible="False">
+                        <!-- Wrench / toolkit icon -->
+                        <PathIcon Data="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"
+                                   Width="14" Height="14"
+                                   Foreground="{DynamicResource ThemeSidebarIconActive}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,8,0"/>
+                        <TextBlock Text="L2 Toolkit (Fafurion) By Mk"
+                                   Foreground="{DynamicResource ThemeSidebarText}"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,8,0"/>
+                        <Border Background="{DynamicResource ThemeSidebarBadge}"
+                                CornerRadius="3"
+                                Padding="5,1"
+                                VerticalAlignment="Center">
+                            <TextBlock x:Name="AppVersionText"
+                                       Foreground="{DynamicResource ThemeSidebarBadgeText}"
+                                       FontSize="11"
+                                       FontWeight="Medium"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
 
                 <!-- Direita: botões de controle -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal">
