@@ -26,7 +26,8 @@
       <SolidColorBrush x:Key="ThemeBorderHover" Color="#707070"/>
       <SolidColorBrush x:Key="ThemeBorderHoverStrong" Color="#808080"/>
       <SolidColorBrush x:Key="ThemeBorderSave" Color="#606060"/>
-      <SolidColorBrush x:Key="ThemeBorderChrome" Color="#222222"/>
+      <!-- Dark titlebar blends into the page: no bottom line. -->
+      <SolidColorBrush x:Key="ThemeBorderChrome" Color="Transparent"/>
       <SolidColorBrush x:Key="ThemeTextTitle" Color="#E8E8E8"/>
       <SolidColorBrush x:Key="ThemeTextOutput" Color="#E1E1E1"/>
       <SolidColorBrush x:Key="ThemeTextBody" Color="#D4D4D4"/>
