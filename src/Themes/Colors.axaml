@@ -105,32 +105,32 @@
       <SolidColorBrush x:Key="ThemeSidebarBadge" Color="#3C3C3C"/>
       <SolidColorBrush x:Key="ThemeSidebarBadgeText" Color="#B4B4B4"/>
     </ResourceDictionary>
-    <!-- Light: cool neutral scale (near-black #1A1D23 text and primary, #4A515D secondary, #DCDFE4 borders,
-         white cards on a #F3F4F6 page, #F7F8FA input wells). Status colors keep their own hues. -->
+    <!-- Light: cool neutral scale (near-black #1A1D23 text and primary, #4A515D secondary, #CDD2DA borders,
+         white page, cards and inputs, set apart by borders). Status colors keep their own hues. -->
     <ResourceDictionary x:Key="Light">
-      <SolidColorBrush x:Key="ThemeSurfacePage" Color="#F3F4F6"/>
+      <SolidColorBrush x:Key="ThemeSurfacePage" Color="#FFFFFF"/>
       <SolidColorBrush x:Key="ThemeSurfaceChrome" Color="#FFFFFF"/>
       <SolidColorBrush x:Key="ThemeSurfaceCard" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="ThemeSurfaceInput" Color="#F7F8FA"/>
-      <SolidColorBrush x:Key="ThemeSurfacePressed" Color="#E1E4E9"/>
+      <SolidColorBrush x:Key="ThemeSurfaceInput" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="ThemeSurfacePressed" Color="#DADDE3"/>
       <SolidColorBrush x:Key="ThemeSurfaceSave" Color="#F1F2F5"/>
       <SolidColorBrush x:Key="ThemeSurfaceRaised" Color="#EEF0F3"/>
       <SolidColorBrush x:Key="ThemeSurfaceHover" Color="#EDEFF2"/>
       <SolidColorBrush x:Key="ThemeSurfaceSelected" Color="#E7E9ED"/>
       <SolidColorBrush x:Key="ThemeSurfaceItemHover" Color="#F1F2F5"/>
       <SolidColorBrush x:Key="ThemeSurfaceFieldHover" Color="#F1F2F5"/>
-      <SolidColorBrush x:Key="ThemeSurfaceActive" Color="#E1E4E9"/>
-      <SolidColorBrush x:Key="ThemeSurfaceActiveAlt" Color="#E1E4E9"/>
-      <SolidColorBrush x:Key="ThemeSurfaceInputHover" Color="#F3F4F7"/>
+      <SolidColorBrush x:Key="ThemeSurfaceActive" Color="#DADDE3"/>
+      <SolidColorBrush x:Key="ThemeSurfaceActiveAlt" Color="#DADDE3"/>
+      <SolidColorBrush x:Key="ThemeSurfaceInputHover" Color="#EEF0F4"/>
       <SolidColorBrush x:Key="ThemeSurfaceInputFocus" Color="#FFFFFF"/>
       <SolidColorBrush x:Key="ThemeOverlay" Color="#661A1D23"/>
-      <SolidColorBrush x:Key="ThemeBorder" Color="#DCDFE4"/>
-      <SolidColorBrush x:Key="ThemeBorderMuted" Color="#D3D7DD"/>
-      <SolidColorBrush x:Key="ThemeBorderStrong" Color="#C5CAD2"/>
-      <SolidColorBrush x:Key="ThemeBorderHover" Color="#AEB4BE"/>
-      <SolidColorBrush x:Key="ThemeBorderHoverStrong" Color="#959CA8"/>
-      <SolidColorBrush x:Key="ThemeBorderSave" Color="#AEB4BE"/>
-      <SolidColorBrush x:Key="ThemeBorderChrome" Color="#DCDFE4"/>
+      <SolidColorBrush x:Key="ThemeBorder" Color="#CDD2DA"/>
+      <SolidColorBrush x:Key="ThemeBorderMuted" Color="#C5CAD2"/>
+      <SolidColorBrush x:Key="ThemeBorderStrong" Color="#B4BAC4"/>
+      <SolidColorBrush x:Key="ThemeBorderHover" Color="#9EA5B0"/>
+      <SolidColorBrush x:Key="ThemeBorderHoverStrong" Color="#858C99"/>
+      <SolidColorBrush x:Key="ThemeBorderSave" Color="#9EA5B0"/>
+      <SolidColorBrush x:Key="ThemeBorderChrome" Color="#CDD2DA"/>
       <SolidColorBrush x:Key="ThemeTextTitle" Color="#111318"/>
       <SolidColorBrush x:Key="ThemeTextOutput" Color="#1A1D23"/>
       <SolidColorBrush x:Key="ThemeTextBody" Color="#1F2329"/>
@@ -143,7 +143,7 @@
       <SolidColorBrush x:Key="ThemeTextSection" Color="#4A515D"/>
       <SolidColorBrush x:Key="ThemeTextCode" Color="#1F2329"/>
       <SolidColorBrush x:Key="ThemeTextLog" Color="#3F5A43"/>
-      <!-- Black at the template's 50% opacity: ~#7B7C7D on the #F7F8FA input wells, ~4:1. -->
+      <!-- Black at the template's 50% opacity: ~#808080 on the white inputs, ~3.9:1. -->
       <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#000000"/>
       <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#000000"/>
       <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#000000"/>
