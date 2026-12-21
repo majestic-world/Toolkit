@@ -308,7 +308,7 @@
                         Height="34" Padding="20,0" Click="Send_Click">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <PathIcon Data="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"
-                                  Foreground="White" Width="13" Height="13" VerticalAlignment="Center"/>
+                                  Foreground="{DynamicResource ThemeOnAccent}" Width="13" Height="13" VerticalAlignment="Center"/>
                         <TextBlock Text="{DynamicResource SplashCompose.SendButton}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>

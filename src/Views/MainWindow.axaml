@@ -115,6 +115,16 @@
 
     <Grid RowDefinitions="36,*">
 
+        <!-- Sidebar surface: one Border behind the titlebar brand and the nav, so a tiled background
+             (Grafite's dot grid) runs continuously from the top of the window. -->
+        <Border Grid.RowSpan="2"
+                Width="240"
+                HorizontalAlignment="Left"
+                Background="{DynamicResource ThemeSidebarBackground}"
+                BorderBrush="{DynamicResource ThemeSidebarBorder}"
+                BorderThickness="0,0,1,0"
+                BoxShadow="2 0 8 0 #4D000000"/>
+
         <!-- ═══ TITLEBAR CUSTOMIZADA ═══ -->
         <Border Grid.Row="0"
                 Background="Transparent"
@@ -129,12 +139,8 @@
                         BorderBrush="{DynamicResource ThemeBorderChrome}"
                         BorderThickness="0,0,0,1"/>
 
-                <!-- Esquerda: ícone + nome do app, sobre o fundo da sidebar -->
-                <Border Grid.Column="0"
-                        Background="{DynamicResource ThemeSidebarBackground}"
-                        BorderBrush="{DynamicResource ThemeSidebarBorder}"
-                        BorderThickness="0,0,1,0"
-                        ClipToBounds="True">
+                <!-- Left: app name and version, over the sidebar surface -->
+                <Border Grid.Column="0" ClipToBounds="True">
                     <StackPanel Orientation="Horizontal"
                                 VerticalAlignment="Center"
                                 Margin="14,0,0,0"
@@ -213,10 +219,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- Sidebar -->
-            <Border Grid.Column="0" Background="{DynamicResource ThemeSidebarBackground}"
-                    BorderBrush="{DynamicResource ThemeSidebarBorder}"
-                    BorderThickness="0,0,1,0"
-                    BoxShadow="2 0 8 0 #4D000000">
+            <Border Grid.Column="0">
                 <Border.Styles>
                     <Style Selector="Button PathIcon">
                         <Setter Property="Foreground" Value="{DynamicResource ThemeSidebarIcon}"/>

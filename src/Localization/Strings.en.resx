@@ -1206,6 +1206,9 @@
   <data name="Settings.ThemeDarkItem" xml:space="preserve">
     <value>Dark (default)</value>
   </data>
+  <data name="Settings.ThemeGrafiteItem" xml:space="preserve">
+    <value>Graphite</value>
+  </data>
   <data name="Settings.ThemeLabel" xml:space="preserve">
     <value>Theme</value>
   </data>

@@ -1,7 +1,8 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <!-- Paleta do app por tema. Views usam {DynamicResource Theme*}; o código usa AppTheme.Brush("Theme*").
-       Dark é o padrão (valores originais); Light espelha cada papel. Novas cores entram aqui, nos dois temas. -->
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:utilities="using:L2Toolkit.Utilities">
+  <!-- App palette per theme. Views use {DynamicResource Theme*}; code uses AppTheme.Brush("Theme*").
+       Dark is the default; Light and Grafite mirror every role. New colors go here, in all three themes. -->
   <ResourceDictionary.ThemeDictionaries>
     <ResourceDictionary x:Key="Dark">
       <SolidColorBrush x:Key="ThemeSurfacePage" Color="#333333"/>
@@ -219,6 +220,138 @@
       <SolidColorBrush x:Key="ThemeSidebarIndicator" Color="#FFFFFF"/>
       <SolidColorBrush x:Key="ThemeSidebarBadge" Color="#3D4046"/>
       <SolidColorBrush x:Key="ThemeSidebarBadgeText" Color="#D5D8DD"/>
+    </ResourceDictionary>
+    <!-- Grafite: the Phoenix graphite palette. Frame #2A2A2A (page, titlebar, dotted sidebar), raised #222222
+         (cards), work surface #171717 (inputs and text panels), #333333 lines and hover, #434343 selection,
+         text #E6E6E6/#B3B3B3/#939393, light primary #D9D9D9 with #171717 text; gold, green and coral for state.
+         Fluent controls inherit their Dark resources (AppTheme.Grafite inherits ThemeVariant.Dark). -->
+    <ResourceDictionary x:Key="{x:Static utilities:AppTheme.Grafite}">
+      <SolidColorBrush x:Key="ThemeSurfacePage" Color="#2A2A2A"/>
+      <SolidColorBrush x:Key="ThemeSurfaceChrome" Color="#2A2A2A"/>
+      <SolidColorBrush x:Key="ThemeSurfaceCard" Color="#222222"/>
+      <SolidColorBrush x:Key="ThemeSurfaceInput" Color="#171717"/>
+      <SolidColorBrush x:Key="ThemeSurfacePressed" Color="#3B3B3B"/>
+      <SolidColorBrush x:Key="ThemeSurfaceSave" Color="#222222"/>
+      <SolidColorBrush x:Key="ThemeSurfaceRaised" Color="#2E2E2E"/>
+      <SolidColorBrush x:Key="ThemeSurfaceHover" Color="#333333"/>
+      <SolidColorBrush x:Key="ThemeSurfaceSelected" Color="#434343"/>
+      <SolidColorBrush x:Key="ThemeSurfaceItemHover" Color="#333333"/>
+      <SolidColorBrush x:Key="ThemeSurfaceFieldHover" Color="#333333"/>
+      <SolidColorBrush x:Key="ThemeSurfaceActive" Color="#434343"/>
+      <SolidColorBrush x:Key="ThemeSurfaceActiveAlt" Color="#4A4A4A"/>
+      <SolidColorBrush x:Key="ThemeSurfaceInputHover" Color="#1B1B1B"/>
+      <SolidColorBrush x:Key="ThemeSurfaceInputFocus" Color="#1E1E1E"/>
+      <SolidColorBrush x:Key="ThemeOverlay" Color="#CC000000"/>
+      <SolidColorBrush x:Key="ThemeBorder" Color="#333333"/>
+      <SolidColorBrush x:Key="ThemeBorderMuted" Color="#3A3A3A"/>
+      <SolidColorBrush x:Key="ThemeBorderStrong" Color="#434343"/>
+      <SolidColorBrush x:Key="ThemeBorderHover" Color="#555555"/>
+      <SolidColorBrush x:Key="ThemeBorderHoverStrong" Color="#666666"/>
+      <SolidColorBrush x:Key="ThemeBorderSave" Color="#4A4A4A"/>
+      <SolidColorBrush x:Key="ThemeBorderChrome" Color="Transparent"/>
+      <SolidColorBrush x:Key="ThemeTextTitle" Color="#E6E6E6"/>
+      <SolidColorBrush x:Key="ThemeTextOutput" Color="#E6E6E6"/>
+      <SolidColorBrush x:Key="ThemeTextBody" Color="#E6E6E6"/>
+      <SolidColorBrush x:Key="ThemeTextButton" Color="#E6E6E6"/>
+      <SolidColorBrush x:Key="ThemeTextIcon" Color="#B3B3B3"/>
+      <SolidColorBrush x:Key="ThemeTextLabel" Color="#B3B3B3"/>
+      <SolidColorBrush x:Key="ThemeTextBadge" Color="#B3B3B3"/>
+      <SolidColorBrush x:Key="ThemeTextSubtitle" Color="#B3B3B3"/>
+      <SolidColorBrush x:Key="ThemeTextHint" Color="#B3B3B3"/>
+      <SolidColorBrush x:Key="ThemeTextSection" Color="#939393"/>
+      <SolidColorBrush x:Key="ThemeTextCode" Color="#E6E6E6"/>
+      <SolidColorBrush x:Key="ThemeTextLog" Color="#B3B3B3"/>
+      <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="ThemeAccent" Color="#D9D9D9"/>
+      <SolidColorBrush x:Key="ThemeSelection" Color="#434343"/>
+      <SolidColorBrush x:Key="ThemeAccentSelected" Color="#434343"/>
+      <SolidColorBrush x:Key="ThemeAccentSelectedHover" Color="#4A4A4A"/>
+      <SolidColorBrush x:Key="ThemeAccentTint" Color="#2E2E2E"/>
+      <SolidColorBrush x:Key="ThemeAccentTintHover" Color="#333333"/>
+      <SolidColorBrush x:Key="ThemeAccentTintStrong" Color="#3A3A3A"/>
+      <SolidColorBrush x:Key="ThemeSegmentTrack" Color="#171717"/>
+      <SolidColorBrush x:Key="ThemeSegmentActive" Color="#434343"/>
+      <SolidColorBrush x:Key="ThemeSegmentActiveHover" Color="#4A4A4A"/>
+      <SolidColorBrush x:Key="ThemeSegmentActivePressed" Color="#3B3B3B"/>
+      <SolidColorBrush x:Key="ThemeSegmentActiveText" Color="#E6E6E6"/>
+      <SolidColorBrush x:Key="ThemeSuccess" Color="#82D99F"/>
+      <SolidColorBrush x:Key="ThemeSuccessBg" Color="#1C2A20"/>
+      <SolidColorBrush x:Key="ThemeSuccessBorder" Color="#2F4A37"/>
+      <SolidColorBrush x:Key="ThemeSuccessBgAlt" Color="#1C2A20"/>
+      <SolidColorBrush x:Key="ThemeSuccessBorderAlt" Color="#355A41"/>
+      <SolidColorBrush x:Key="ThemeSuccessBgDeep" Color="#18231B"/>
+      <SolidColorBrush x:Key="ThemeSuccessIcon" Color="#82D99F"/>
+      <SolidColorBrush x:Key="ThemeSuccessText" Color="#B5E8C4"/>
+      <SolidColorBrush x:Key="ThemeSuccessAccent" Color="#82D99F"/>
+      <SolidColorBrush x:Key="ThemeWarning" Color="#F4CD88"/>
+      <SolidColorBrush x:Key="ThemeWarningBg" Color="#2B2518"/>
+      <SolidColorBrush x:Key="ThemeWarningBorder" Color="#5A4A2A"/>
+      <SolidColorBrush x:Key="ThemeWarningBgAlt" Color="#2B2518"/>
+      <SolidColorBrush x:Key="ThemeWarningBorderAlt" Color="#4D4026"/>
+      <SolidColorBrush x:Key="ThemeWarningAccent" Color="#F4CD88"/>
+      <SolidColorBrush x:Key="ThemeCaution" Color="#F2A65A"/>
+      <SolidColorBrush x:Key="ThemeCautionBg" Color="#2B1F14"/>
+      <SolidColorBrush x:Key="ThemeCautionBorder" Color="#5A3F22"/>
+      <SolidColorBrush x:Key="ThemeDanger" Color="#FF8C80"/>
+      <SolidColorBrush x:Key="ThemeDangerBg" Color="#2E1A18"/>
+      <SolidColorBrush x:Key="ThemeDangerBorder" Color="#5C2E29"/>
+      <SolidColorBrush x:Key="ThemeDangerText" Color="#FFB3AB"/>
+      <SolidColorBrush x:Key="ThemeIcon" Color="#E6E6E6"/>
+      <SolidColorBrush x:Key="ThemeAccentBadgeBg" Color="#333333"/>
+      <SolidColorBrush x:Key="ThemeRowSelected" Color="#434343"/>
+      <SolidColorBrush x:Key="ThemeSurfaceCardHover" Color="#2E2E2E"/>
+      <SolidColorBrush x:Key="ThemeSurfaceChip" Color="#333333"/>
+      <SolidColorBrush x:Key="ThemeDangerTint" Color="#3A1F1C"/>
+      <SolidColorBrush x:Key="ThemeAccentBadge" Color="#333333"/>
+      <SolidColorBrush x:Key="ThemeSuccessTint" Color="#1F2E23"/>
+      <SolidColorBrush x:Key="ThemeSuccessStrong" Color="#82D99F"/>
+      <SolidColorBrush x:Key="ThemeStatusOk" Color="#82D99F"/>
+      <SolidColorBrush x:Key="ThemeStatusError" Color="#FF8C80"/>
+      <SolidColorBrush x:Key="ThemeStatusOkBg" Color="#1C2A20"/>
+      <SolidColorBrush x:Key="ThemeStatusErrorBg" Color="#2E1A18"/>
+      <SolidColorBrush x:Key="ThemeButtonPrimary" Color="#D9D9D9"/>
+      <SolidColorBrush x:Key="ThemeButtonPrimaryHover" Color="#EEEEEE"/>
+      <SolidColorBrush x:Key="ThemeOnAccent" Color="#171717"/>
+      <!-- Fluent's accent controls (Slider, CheckBox) would show the system blue: FluentTheme.Palettes accepts only
+           Light and Dark, and its brushes resolve the accent when loaded, so Grafite overrides the control keys. -->
+      <SolidColorBrush x:Key="SliderThumbBackground" Color="#D9D9D9"/>
+      <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#EEEEEE"/>
+      <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#B3B3B3"/>
+      <SolidColorBrush x:Key="SliderTrackValueFill" Color="#D9D9D9"/>
+      <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#EEEEEE"/>
+      <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="#B3B3B3"/>
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#D9D9D9"/>
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#EEEEEE"/>
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#B3B3B3"/>
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#171717"/>
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#171717"/>
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="#171717"/>
+      <!-- Sidebar: the frame color with Phoenix's dot grid, a 1-px #434343 dot every 8 px. -->
+      <DrawingBrush x:Key="ThemeSidebarBackground" TileMode="Tile" Stretch="None" DestinationRect="0,0,8,8">
+        <DrawingBrush.Drawing>
+          <DrawingGroup>
+            <DrawingGroup.Children>
+              <GeometryDrawing Brush="#2A2A2A" Geometry="M0,0 H8 V8 H0 Z"/>
+              <GeometryDrawing Brush="#434343" Geometry="M1,1 H2 V2 H1 Z"/>
+            </DrawingGroup.Children>
+          </DrawingGroup>
+        </DrawingBrush.Drawing>
+      </DrawingBrush>
+      <SolidColorBrush x:Key="ThemeSidebarBorder" Color="#333333"/>
+      <SolidColorBrush x:Key="ThemeSidebarText" Color="#E6E6E6"/>
+      <SolidColorBrush x:Key="ThemeSidebarSection" Color="#939393"/>
+      <SolidColorBrush x:Key="ThemeSidebarIcon" Color="#B3B3B3"/>
+      <SolidColorBrush x:Key="ThemeSidebarIconActive" Color="#E6E6E6"/>
+      <SolidColorBrush x:Key="ThemeSidebarDivider" Color="#333333"/>
+      <SolidColorBrush x:Key="ThemeSidebarHover" Color="#333333"/>
+      <SolidColorBrush x:Key="ThemeSidebarSelected" Color="#434343"/>
+      <SolidColorBrush x:Key="ThemeSidebarSelectedBorder" Color="#434343"/>
+      <SolidColorBrush x:Key="ThemeSidebarPressed" Color="#3B3B3B"/>
+      <SolidColorBrush x:Key="ThemeSidebarIndicator" Color="#E6E6E6"/>
+      <SolidColorBrush x:Key="ThemeSidebarBadge" Color="#333333"/>
+      <SolidColorBrush x:Key="ThemeSidebarBadgeText" Color="#B3B3B3"/>
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>

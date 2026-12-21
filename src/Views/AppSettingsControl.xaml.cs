@@ -5,7 +5,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Styling;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
@@ -36,7 +35,8 @@ public partial class AppSettingsControl : UserControl
     public AppSettingsControl()
     {
         InitializeComponent();
-        ThemeComboBox.SelectedIndex = AppTheme.Saved == ThemeVariant.Light ? 1 : 0;
+        var themeId = AppTheme.Id(AppTheme.Saved);
+        ThemeComboBox.SelectedItem = ThemeComboBox.Items.OfType<ComboBoxItem>().First(item => item.Tag as string == themeId);
         var currentTag = AppLanguage.Tag(AppLanguage.Current);
         LanguageComboBox.SelectedItem = LanguageComboBox.Items.OfType<ComboBoxItem>().First(item => item.Tag as string == currentTag);
 
@@ -118,7 +118,7 @@ public partial class AppSettingsControl : UserControl
 
     private void ThemeComboBox_OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
-        var variant = ThemeComboBox.SelectedIndex == 1 ? ThemeVariant.Light : ThemeVariant.Dark;
+        var variant = AppTheme.FromId((ThemeComboBox.SelectedItem as ComboBoxItem)?.Tag as string);
         if (variant != Application.Current!.RequestedThemeVariant)
             AppTheme.Set(variant);
     }

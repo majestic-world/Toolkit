@@ -219,7 +219,7 @@
 
             <ControlTheme x:Key="SecondaryButton" TargetType="Button">
                 <Setter Property="Background" Value="{DynamicResource ThemeButtonPrimary}"/>
-                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                 <Setter Property="BorderThickness" Value="0"/>
                 <Setter Property="Cursor" Value="Hand"/>
                 <Setter Property="FontSize" Value="14"/>
