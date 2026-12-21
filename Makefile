@@ -26,6 +26,6 @@ dist:
 deploy deploy-preview:
 	@$(NODE) scripts/deploy.mjs --make "$(MAKE)" $(if $(filter deploy-preview,$@),--dry-run)
 
-# Development run (Debug, build/Debug/)
+# Development run (Debug, build/Debug/). -tl:off: the MSBuild terminal logger redraws the build line many times a second, which makes the terminal cursor flicker.
 run:
-	dotnet run --project src
+	dotnet run --project src -tl:off

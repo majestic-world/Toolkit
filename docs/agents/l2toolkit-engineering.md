@@ -6,7 +6,7 @@ Read `CONTEXT.md` first. This reference preserves the engineering constraints th
 
 L2Toolkit is a single-window Avalonia desktop suite for Lineage 2 server developers. It has more than fifteen data-processing tools and targets .NET 10 with nullable reference types enabled.
 
-- Build/run in development: `make run` (`dotnet run --project src`; `dotnet build` at the root uses `L2Toolkit.sln`)
+- Build/run in development: `make run` (`dotnet run --project src -tl:off`; the terminal logger's live redraw makes the cursor flicker, so the build runs quiet and prints only errors; `dotnet build` at the root uses `L2Toolkit.sln`)
 - Release deploy: `make deploy-preview` (build + plan, no publish, no auth) and `make deploy` (`scripts/deploy.mjs` → `scripts/github-release.mjs`). Never run `make deploy` without explicit authorization: it creates the tag and the Latest release that installed apps pick up.
 - Release publish: `make build` (Windows), `make macos`, `make linux`, `make dist` (Windows + Inno Setup installer). They run `scripts/build.mjs` under Node.js 20+ (console output in `scripts/build-console.mjs`); Native AOT must run on the target OS. Publish output: `build/Release/<rid>/publish/`; Windows installer: `Setup/L2 Toolkit Installer.exe` at the repository root (git-ignored); tool logs: `build/logs/<rid>/`.
 - Build outputs: `Directory.Build.props` sends everything to `build/` (`build/<Config>/[<rid>/]`, intermediates in `build/obj/`, no target-framework folder). There are no `bin/` or `obj/` folders; do not reintroduce paths to them.
