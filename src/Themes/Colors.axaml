@@ -5,7 +5,7 @@
   <ResourceDictionary.ThemeDictionaries>
     <ResourceDictionary x:Key="Dark">
       <SolidColorBrush x:Key="ThemeSurfacePage" Color="#333333"/>
-      <SolidColorBrush x:Key="ThemeSurfaceChrome" Color="#2A2A2A"/>
+      <SolidColorBrush x:Key="ThemeSurfaceChrome" Color="#333333"/>
       <SolidColorBrush x:Key="ThemeSurfaceCard" Color="#2C2C2C"/>
       <SolidColorBrush x:Key="ThemeSurfaceInput" Color="#252525"/>
       <SolidColorBrush x:Key="ThemeSurfacePressed" Color="#282828"/>
